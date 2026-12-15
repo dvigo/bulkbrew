@@ -1,4 +1,4 @@
-// Pre-configured application bundles for quick selection in MacBrew (Bilingual: en & es)
+// Pre-configured application bundles for quick selection in BulkBrew (Bilingual: en & es)
 
 export const PRESETS = [
   {

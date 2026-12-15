@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Mac Setup Checklist &amp; 1-Click Bulk Installer | BulkBrew</title>
+  <meta name="description" content="Just bought or wiped a Mac? Follow our clean New Mac Setup checklist and install all essential macOS apps and developer tools in 1 click using BulkBrew and Homebrew.">
+  <meta name="keywords" content="new Mac setup, Mac developer setup, fresh macOS install apps, MacBook setup checklist, BulkBrew, Homebrew setup script">
+  <meta name="theme-color" content="#0B0F19">
+  <link rel="canonical" href="https://macbrew-neon.vercel.app/new-mac-setup">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BulkBrew">
+  <meta property="og:url" content="https://macbrew-neon.vercel.app/new-mac-setup">
+  <meta property="og:title" content="New Mac Setup Checklist &amp; 1-Click Bulk Installer | BulkBrew">
+  <meta property="og:description" content="Set up a brand-new MacBook or clean macOS install in minutes using pre-configured Homebrew bundles.">
+  <meta property="og:image" content="https://macbrew-neon.vercel.app/assets/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="docs.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="js/theme.js"></script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="navbar">
+      <div class="container navbar-content">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">🍺</div>
+          <div class="brand-text">
+            <span class="brand-name">BulkBrew</span>
+            <span class="brand-tag">Guide</span>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link active">🚀 Open Bulk Installer</a>
+          <a href="ninite-for-mac.html" class="nav-link">Ninite for Mac</a>
+          <a href="brewfile-generator.html" class="nav-link">Brewfile Generator</a>
+          <a href="docs.html" class="nav-link">Docs</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container docs-layout" style="grid-template-columns: 1fr; max-width: 900px;">
+      <main class="docs-content">
+        <section class="docs-section">
+          <h1>The Fast <span>New Mac Setup</span> Guide</h1>
+          <p class="lead">Setting up a brand-new MacBook or clean macOS reinstall shouldn't take half a day of downloading installers. Pick a ready-made starter bundle below, customize it in <strong>BulkBrew</strong>, and run one automated script.</p>
+        </section>
+
+        <section class="docs-section">
+          <h2>1-Click Starter Packs by Role</h2>
+          <div class="concepts-grid">
+            <div class="concept-box">
+              <h3>💻 Full-Stack Developer</h3>
+              <p>VS Code, Google Chrome, iTerm2, Docker, Postman, Slack, Git, Node.js, Python.</p>
+              <a href="index.html?apps=visual-studio-code,google-chrome,iterm2,docker,postman,slack,git,node,python" class="btn btn-primary" style="align-self: flex-start; margin-top: 0.5rem;">Customize &amp; Install &rarr;</a>
+            </div>
+            <div class="concept-box">
+              <h3>☁️ DevOps &amp; Cloud Engineer</h3>
+              <p>Warp, OrbStack, Docker, Git, Python, Go, 1Password.</p>
+              <a href="index.html?apps=warp,orbstack,docker,git,python,go,1password" class="btn btn-primary" style="align-self: flex-start; margin-top: 0.5rem;">Customize &amp; Install &rarr;</a>
+            </div>
+            <div class="concept-box">
+              <h3>⚡ Mac Power User</h3>
+              <p>Raycast, Rectangle, Notion, Obsidian, 1Password, Keka, AppCleaner, Arc.</p>
+              <a href="index.html?apps=raycast,rectangle,notion,obsidian,1password,keka,appcleaner,arc" class="btn btn-primary" style="align-self: flex-start; margin-top: 0.5rem;">Customize &amp; Install &rarr;</a>
+            </div>
+            <div class="concept-box">
+              <h3>🌱 Minimalist Essential</h3>
+              <p>Brave Browser, VS Code, iTerm2, Rectangle, Git.</p>
+              <a href="index.html?apps=brave-browser,visual-studio-code,iterm2,rectangle,git" class="btn btn-primary" style="align-self: flex-start; margin-top: 0.5rem;">Customize &amp; Install &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>3-Minute Fresh Mac Checklist</h2>
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-body">
+                <h3>Update macOS &amp; Xcode Command Line Tools</h3>
+                <p>Run <code>xcode-select --install</code> in Terminal if you plan to compile code or use Git.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-body">
+                <h3>Generate Your BulkBrew Install Script</h3>
+                <p>Pick your apps in <a href="index.html" style="color: var(--accent-cyan);">BulkBrew</a> and download <code>install.sh</code>. It automatically installs Homebrew if missing and fetches every app unattended.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-body">
+                <h3>Bookmark Your Setup Link for Next Time</h3>
+                <p>Click <strong>Share</strong> in BulkBrew to save a bookmarkable URL (<code>?apps=...</code>) or download your <code>Brewfile</code> to keep your next Mac setup under 5 minutes.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="app-footer">
+      <div class="container footer-content">
+        <p><strong>BulkBrew</strong> — Automate your new Mac setup with Homebrew.</p>
+        <div class="footer-links">
+          <a href="index.html">App Installer</a>
+          <a href="ninite-for-mac.html">Ninite for Mac</a>
+          <a href="brewfile-generator.html">Brewfile Generator</a>
+          <a href="docs.html">Documentation</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://github.com/dvigo/macbrew" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <button class="floating-theme-toggle" aria-label="Toggle theme" title="Toggle Light / Dark theme"></button>
+</body>
+</html>

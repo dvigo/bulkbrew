@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ninite for Mac — Free Open-Source Bulk App Installer for macOS | BulkBrew</title>
+  <meta name="description" content="Looking for Ninite for Mac? BulkBrew is the free, open-source macOS bulk app installer powered by 11,000+ Homebrew packages. Pick apps visually and install everything in one go.">
+  <meta name="keywords" content="Ninite for Mac, Ninite alternative macOS, bulk install Mac apps, batch install macOS software, BulkBrew, Homebrew GUI installer">
+  <meta name="theme-color" content="#0B0F19">
+  <link rel="canonical" href="https://macbrew-neon.vercel.app/ninite-for-mac">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BulkBrew">
+  <meta property="og:url" content="https://macbrew-neon.vercel.app/ninite-for-mac">
+  <meta property="og:title" content="Ninite for Mac — Free Open-Source Bulk App Installer (BulkBrew)">
+  <meta property="og:description" content="Install all your Mac apps in bulk like Ninite on Windows—free, open-source, and backed by 11,000+ official Homebrew packages.">
+  <meta property="og:image" content="https://macbrew-neon.vercel.app/assets/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Ninite work on Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, Ninite is Windows-only. BulkBrew brings the same visual multi-select bulk installation experience to macOS using official Homebrew casks and formulae."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the best free Ninite alternative for macOS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "BulkBrew is a free, MIT-licensed open-source Ninite alternative for macOS supporting 11,000+ Homebrew packages, 1-click presets, Brewfile exports, bulk uninstallation (--zap), and a native macOS desktop app."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="docs.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="js/theme.js"></script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="navbar">
+      <div class="container navbar-content">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">🍺</div>
+          <div class="brand-text">
+            <span class="brand-name">BulkBrew</span>
+            <span class="brand-tag">Guide</span>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link active">🚀 Open Bulk Installer</a>
+          <a href="brewfile-generator.html" class="nav-link">Brewfile Generator</a>
+          <a href="new-mac-setup.html" class="nav-link">New Mac Setup</a>
+          <a href="docs.html" class="nav-link">Docs</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container docs-layout" style="grid-template-columns: 1fr; max-width: 900px;">
+      <main class="docs-content">
+        <section class="docs-section">
+          <h1>The Open-Source <span>Ninite for Mac</span></h1>
+          <p class="lead">Ninite made installing software on a fresh Windows PC effortless—but there is no official Ninite for macOS. <strong>BulkBrew</strong> brings that exact visual bulk-installer workflow to Mac, powered by 11,000+ official Homebrew packages.</p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
+            <a href="index.html" class="btn btn-primary">🚀 Launch BulkBrew Installer</a>
+            <a href="index.html?apps=brave-browser,visual-studio-code,iterm2,rectangle,git" class="btn btn-outline">🌱 Try Minimalist Mac Pack</a>
+            <a href="index.html?apps=raycast,rectangle,notion,obsidian,1password,keka,appcleaner,arc" class="btn btn-outline">⚡ Try Mac Power User Pack</a>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>BulkBrew vs. Manual DMG Downloads vs. Ninite</h2>
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Manual .dmg</th>
+                <th>Ninite (Windows)</th>
+                <th>BulkBrew (macOS)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Platform Support</td>
+                <td>macOS</td>
+                <td>Windows only</td>
+                <td><strong>macOS (Apple Silicon &amp; Intel)</strong></td>
+              </tr>
+              <tr>
+                <td>Available Apps</td>
+                <td>Manual search</td>
+                <td>~90 curated apps</td>
+                <td><strong>50+ curated + 11,000+ Homebrew</strong></td>
+              </tr>
+              <tr>
+                <td>Zero Bloatware / Unattended</td>
+                <td>Click-next each app</td>
+                <td>Yes</td>
+                <td><strong>Yes (Official Homebrew Casks)</strong></td>
+              </tr>
+              <tr>
+                <td>Export Brewfile / Bash Script</td>
+                <td>No</td>
+                <td>No</td>
+                <td><strong>Yes (1-liner, Brewfile, install.sh)</strong></td>
+              </tr>
+              <tr>
+                <td>Bulk Uninstaller (--zap)</td>
+                <td>Manual drag to Trash</td>
+                <td>Pro only</td>
+                <td><strong>Free &amp; built-in</strong></td>
+              </tr>
+              <tr>
+                <td>Price &amp; License</td>
+                <td>Free</td>
+                <td>Freemium</td>
+                <td><strong>100% Free &amp; Open Source (MIT)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="docs-section">
+          <h2>Why Homebrew Beats Random Installer Websites</h2>
+          <p>Instead of hosting repackaged binaries, BulkBrew generates clean, auditable commands using <a href="https://brew.sh" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Homebrew</a>—the industry-standard package manager trusted by millions of macOS developers. Every app is downloaded directly from its official vendor URL and verified with SHA-256 checksums.</p>
+          <div class="info-card">
+            <div class="info-card-icon">💻</div>
+            <div>
+              <strong>Prefer 1-Click Native Execution?</strong>
+              <p>Install the optional BulkBrew macOS desktop app via Homebrew to run installations and uninstallations directly with live terminal output—no copy-pasting needed.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>Start With a Pre-Built Mac Bundle</h2>
+          <div class="concepts-grid">
+            <div class="concept-box">
+              <h3>💻 Full-Stack Developer</h3>
+              <p>VS Code, Chrome, iTerm2, Docker, Postman, Slack, Git, Node.js, Python.</p>
+              <a href="index.html?apps=visual-studio-code,google-chrome,iterm2,docker,postman,slack,git,node,python" class="btn btn-primary" style="align-self: flex-start; margin-top: 0.5rem;">Load Bundle &rarr;</a>
+            </div>
+            <div class="concept-box">
+              <h3>🎨 Designer &amp; Creative</h3>
+              <p>Figma, Spotify, Notion, Slack, Google Chrome, IINA.</p>
+              <a href="index.html?apps=figma,spotify,notion,slack,google-chrome,iina" class="btn btn-primary" style="align-self: flex-start; margin-top: 0.5rem;">Load Bundle &rarr;</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="app-footer">
+      <div class="container footer-content">
+        <p><strong>BulkBrew</strong> — Free, open-source Ninite alternative for macOS.</p>
+        <div class="footer-links">
+          <a href="index.html">App Installer</a>
+          <a href="brewfile-generator.html">Brewfile Generator</a>
+          <a href="new-mac-setup.html">New Mac Setup</a>
+          <a href="docs.html">Documentation</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://github.com/dvigo/macbrew" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <button class="floating-theme-toggle" aria-label="Toggle theme" title="Toggle Light / Dark theme"></button>
+</body>
+</html>

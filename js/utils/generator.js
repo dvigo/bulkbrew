@@ -1,4 +1,4 @@
-// Script, Brewfile, and Command Generator for MacBrew (Homebrew Casks & Formulas)
+// Script, Brewfile, and Command Generator for BulkBrew (Homebrew Casks & Formulas)
 
 /**
  * Generates a clean single-line or multi-line terminal command
@@ -61,14 +61,14 @@ export function generateUninstallScript(selectedApps, optZap = false) {
   const lines = [
     '#!/bin/bash',
     '# =============================================================================',
-    '# MacBrew Bulk Uninstallation Script',
-    '# Generated via MacBrew (https://macbrew.app)',
+    '# BulkBrew Bulk Uninstallation Script',
+    '# Generated via BulkBrew (https://macbrew-neon.vercel.app)',
     `# Date: ${new Date().toISOString().split('T')[0]}`,
     '# =============================================================================',
     '',
     'set -e',
     '',
-    'echo "🗑️ Starting MacBrew bulk uninstallation..."',
+    'echo "🗑️ Starting BulkBrew bulk uninstallation..."',
     ''
   ];
 
@@ -90,7 +90,7 @@ export function generateUninstallScript(selectedApps, optZap = false) {
   lines.push('echo "Running brew cleanup..."');
   lines.push('brew cleanup || true');
   lines.push('');
-  lines.push('echo "✅ MacBrew uninstallation completed successfully!"');
+  lines.push('echo "✅ BulkBrew uninstallation completed successfully!"');
 
   return lines.join('\n');
 }
@@ -100,7 +100,7 @@ export function generateUninstallScript(selectedApps, optZap = false) {
  */
 export function generateBrewfile(selectedApps) {
   if (!selectedApps || selectedApps.length === 0) {
-    return '# Brewfile generado con MacBrew (https://macbrew.app)\n# Ninguna aplicación seleccionada';
+    return '# Brewfile generado con BulkBrew (https://macbrew-neon.vercel.app)\n# Ninguna aplicación seleccionada';
   }
 
   const casks = selectedApps.filter(app => app.type === 'cask');
@@ -108,7 +108,7 @@ export function generateBrewfile(selectedApps) {
 
   const lines = [
     '# =============================================================================',
-    '# Brewfile — Generado con MacBrew (https://macbrew.app)',
+    '# Brewfile — Generado con BulkBrew (https://macbrew-neon.vercel.app)',
     `# Fecha: ${new Date().toISOString().split('T')[0]}`,
     '# =============================================================================',
     '',
@@ -159,8 +159,8 @@ export function generateInstallScript(selectedApps, options = {}) {
 
   return `#!/bin/bash
 # =============================================================================
-# MacBrew — Script de Instalación Automatizada para macOS
-# Generado en: https://macbrew.app
+# BulkBrew — Script de Instalación Automatizada para macOS
+# Generado en: https://macbrew-neon.vercel.app
 # Aplicaciones a instalar: ${selectedApps.length}
 # =============================================================================
 
@@ -174,15 +174,14 @@ RESET="\\033[0m"
 
 echo -e "\${CYAN}\${BOLD}"
 cat << 'EOF'
-  __  __            ____                    
- |  \\/  |          |  _ \\                   
- | \\  / | __ _  ___| |_) |_ __ _____      __
- | |\\/| |/ _\` |/ __|  _ <| '__/ _ \\ \\ /\\ / /
- | |  | | (_| | (__| |_) | | |  __/\\ V  V / 
- |_|  |_|\\__,_|\\___|____/|_|  \\___| \\_/\\_/  
+  ____        _ _    ____                    
+ | __ ) _   _| | | _| __ ) _ __ _____      __
+ |  _ \\| | | | | |/ /  _ \\| '__/ _ \\ \\ /\\ / /
+ | |_) | |_| | |   <| |_) | | |  __/\\ V  V / 
+ |____/ \\__,_|_|_|\\_\\____/|_|  \\___| \\_/\\_/  
 EOF
 echo -e "\${RESET}"
-echo -e "\${BOLD}Iniciando proceso de instalación masiva con MacBrew...\${RESET}\\n"
+echo -e "\${BOLD}Iniciando proceso de instalación masiva con BulkBrew...\${RESET}\\n"
 
 # Cargar entorno de Homebrew si existe
 if [ -f "/opt/homebrew/bin/brew" ]; then
@@ -240,7 +239,7 @@ ${cleanup ? `# 4. Limpieza de archivos temporales
 echo -e "\\n\${CYAN}🧹 Limpiando caché de instalación...\${RESET}"
 brew cleanup || true
 ` : ''}
-echo -e "\\n\${GREEN}\${BOLD}🎉 ¡Proceso de MacBrew completado con éxito!\${RESET}"
+echo -e "\\n\${GREEN}\${BOLD}🎉 ¡Proceso de BulkBrew completado con éxito!\${RESET}"
 echo -e "Todas las aplicaciones seleccionadas han sido procesadas.\\n"
 `;
 }

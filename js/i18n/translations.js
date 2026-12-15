@@ -1,10 +1,10 @@
-// MacBrew Bilingual Internationalization (i18n) Translations (en & es)
+// BulkBrew Bilingual Internationalization (i18n) Translations (en & es)
 
 export const TRANSLATIONS = {
   en: {
-    metaTitle: 'MacBrew — Bulk App Installer for macOS',
-    metaDesc: 'Visually select macOS apps & developer tools, then instantly generate terminal commands, official Brewfiles, or automated bash install scripts powered by Homebrew.',
-    brandTag: 'v1.0',
+    metaTitle: 'BulkBrew — Bulk App Installer for macOS (Open-Source Ninite for Mac)',
+    metaDesc: 'Visually select macOS apps & developer tools from 11,000+ Homebrew packages, then generate terminal commands, Brewfiles, or install/uninstall scripts.',
+    brandTag: 'v1.1',
     searchPlaceholder: 'Search apps, editors, utilities (e.g. VS Code, Docker, Slack)...',
     shareBtn: 'Share',
     docsBtn: 'Documentation',
@@ -19,7 +19,7 @@ export const TRANSLATIONS = {
     selectedAppsSub: 'Ready to install with Homebrew',
     quickCopyCmd: 'Copy Command',
     getInstaller: 'Get Installer',
-    modalTitle: 'Your MacBrew Installer',
+    modalTitle: 'Your BulkBrew Installer',
     modalSubtitle: 'Choose your preferred installation format',
     tabOneLiner: 'Terminal Command',
     tabBrewfile: 'Brewfile',
@@ -33,12 +33,12 @@ export const TRANSLATIONS = {
     optUpgrade: 'Upgrade pre-existing packages (<code>brew upgrade</code>)',
     downloadBrewfile: 'Download Brewfile',
     downloadScript: 'Download install.sh',
-    curlTip: 'Or run directly: <code>curl -sSL https://macbrew.app/install.sh | bash</code>',
+    curlTip: 'Run in Terminal: <code>chmod +x install.sh &amp;&amp; ./install.sh</code>',
     toastCopied: 'Copied to clipboard!',
     toastDownloaded: '{file} downloaded',
     toastShareCopied: 'Selection link copied to clipboard!',
     installAppBtn: 'Install App',
-    installAppTitle: 'Install MacBrew Desktop App',
+    installAppTitle: 'Install BulkBrew Desktop App',
     installAppSubtitle: 'Get the native macOS desktop application with 1-click Homebrew installation engine.',
 
     // App Detection & Import Modal
@@ -61,7 +61,7 @@ export const TRANSLATIONS = {
     uninstallTerminalTitle: 'Official Homebrew Uninstallation Command',
     btnUninstallRun: 'Uninstall Selected Apps',
     getUninstaller: 'Get Uninstaller',
-    uninstallModalTitle: 'Your MacBrew Uninstaller',
+    uninstallModalTitle: 'Your BulkBrew Uninstaller',
     uninstallModalSubtitle: 'Generate your command or execute uninstallation on your Mac',
     uninstallRunBtn: '⚡ Run Uninstallation Directly on Mac',
     uninstallDownloadScript: 'Download uninstall.sh',
@@ -88,7 +88,7 @@ export const TRANSLATIONS = {
 
     // Bottom Callout
     calloutTitle: 'Can\'t find what you are looking for?',
-    calloutDesc: 'MacBrew can install <strong>any Homebrew package (11,000+ available)</strong>. Try searching by its name.',
+    calloutDesc: 'BulkBrew can install <strong>any Homebrew package (11,000+ available)</strong>. Try searching by its name.',
     calloutPlaceholder: 'Type app name (e.g. ffmpeg, htop, neovim)...',
     calloutSearchBtn: 'Try Search Bar',
 
@@ -106,9 +106,9 @@ export const TRANSLATIONS = {
   },
 
   es: {
-    metaTitle: 'MacBrew — El instalador definitivo de aplicaciones para macOS',
+    metaTitle: 'BulkBrew — El instalador definitivo de aplicaciones para macOS',
     metaDesc: 'Selecciona tus aplicaciones de Mac favoritas y genera al instante un comando de Terminal, Brewfile o script de instalación con Homebrew.',
-    brandTag: 'v1.0',
+    brandTag: 'v1.1',
     searchPlaceholder: 'Buscar app, editor, utilidad (ej: VS Code, Docker, Slack)...',
     shareBtn: 'Compartir',
     docsBtn: 'Documentación',
@@ -123,7 +123,7 @@ export const TRANSLATIONS = {
     selectedAppsSub: 'Lista{s} para instalar con Homebrew',
     quickCopyCmd: 'Copiar Comando',
     getInstaller: 'Obtener Instalador',
-    modalTitle: 'Tu Instalador MacBrew',
+    modalTitle: 'Tu Instalador BulkBrew',
     modalSubtitle: 'Elige el formato de instalación que prefieras',
     tabOneLiner: 'Comando de Terminal',
     tabBrewfile: 'Brewfile',
@@ -137,7 +137,7 @@ export const TRANSLATIONS = {
     optUpgrade: 'Actualizar paquetes preexistentes (<code>brew upgrade</code>)',
     downloadBrewfile: 'Descargar Brewfile',
     downloadScript: 'Descargar install.sh',
-    curlTip: 'O ejecuta directamente: <code>curl -sSL https://macbrew.app/install.sh | bash</code>',
+    curlTip: 'Ejecuta en Terminal: <code>chmod +x install.sh &amp;&amp; ./install.sh</code>',
     toastCopied: '¡Copiado al portapapeles!',
     toastDownloaded: 'Archivo {file} descargado',
     toastShareCopied: '¡Enlace de selección copiado para compartir!',
@@ -149,7 +149,7 @@ export const TRANSLATIONS = {
     selectedAppsSub: 'Tu configuración personalizada para macOS está lista. Copia el comando de 1 línea o descarga tu script ejecutable.',
     directInstall: '⚡ Ejecutar Instalación Directamente en Mac',
     installAppBtn: 'Instalar App',
-    installAppTitle: 'Instalar MacBrew App de Escritorio',
+    installAppTitle: 'Instalar BulkBrew App de Escritorio',
     installAppSubtitle: 'Obtén la aplicación nativa para macOS con motor de instalación de Homebrew en 1 clic.',
     shareTwitter: 'Compartir en X',
     shareWhatsapp: 'WhatsApp',
@@ -175,7 +175,7 @@ export const TRANSLATIONS = {
     uninstallTerminalTitle: 'Comando Oficial de Desinstalación de Homebrew',
     btnUninstallRun: 'Desinstalar Aplicaciones Seleccionadas',
     getUninstaller: 'Obtener Desinstalador',
-    uninstallModalTitle: 'Tu Desinstalador MacBrew',
+    uninstallModalTitle: 'Tu Desinstalador BulkBrew',
     uninstallModalSubtitle: 'Genera tu comando o ejecuta la desinstalación en tu Mac',
     uninstallRunBtn: '⚡ Ejecutar Desinstalación Directamente en Mac',
     uninstallDownloadScript: 'Descargar uninstall.sh',
@@ -192,7 +192,7 @@ export const TRANSLATIONS = {
 
     // Bottom Callout
     calloutTitle: '¿No encuentras lo que buscas en el catálogo?',
-    calloutDesc: 'MacBrew puede instalar <strong>cualquier aplicación o herramienta de Homebrew (11,000+ paquetes disponibles)</strong>. Prueba a buscar por su nombre.',
+    calloutDesc: 'BulkBrew puede instalar <strong>cualquier aplicación o herramienta de Homebrew (11,000+ paquetes disponibles)</strong>. Prueba a buscar por su nombre.',
     calloutPlaceholder: 'Escribe el nombre de la app (ej: ffmpeg, htop, neovim)...',
     calloutSearchBtn: 'Probar Buscador',
 

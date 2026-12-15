@@ -1,4 +1,4 @@
-// Curated catalog of macOS applications & command-line tools for MacBrew (Bilingual)
+// Curated catalog of macOS applications & command-line tools for BulkBrew (Bilingual)
 
 export const CATEGORIES = [
   { id: 'browsers', name: { en: 'Web Browsers', es: 'Navegadores Web' }, icon: '🌐' },

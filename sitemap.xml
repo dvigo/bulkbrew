@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://macbrew-neon.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macbrew-neon.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://macbrew-neon.vercel.app/es" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://macbrew-neon.vercel.app/es</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macbrew-neon.vercel.app/es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://macbrew-neon.vercel.app/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://macbrew-neon.vercel.app/ninite-for-mac</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://macbrew-neon.vercel.app/brewfile-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://macbrew-neon.vercel.app/new-mac-setup</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://macbrew-neon.vercel.app/docs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macbrew-neon.vercel.app/docs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://macbrew-neon.vercel.app/es/docs" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://macbrew-neon.vercel.app/es/docs</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macbrew-neon.vercel.app/es/docs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://macbrew-neon.vercel.app/docs" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://macbrew-neon.vercel.app/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macbrew-neon.vercel.app/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://macbrew-neon.vercel.app/es/privacy" />
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://macbrew-neon.vercel.app/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macbrew-neon.vercel.app/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://macbrew-neon.vercel.app/privacy" />
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>

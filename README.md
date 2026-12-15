@@ -1,62 +1,86 @@
-# 🍺 MacBrew — Bulk App Installer for macOS
+# 🍺 BulkBrew — Bulk App Installer & Uninstaller for macOS
 
-> Visually select macOS apps & developer tools, then instantly generate terminal commands, official Brewfiles, or automated bash install scripts powered by [Homebrew](https://brew.sh).
-
-[![macOS](https://img.shields.io/badge/macOS-Sequoia%20%7C%20Sonoma%20%7C%20Ventura-000000?style=for-the-badge&logo=apple&logoColor=white)](https://apple.com)
-[![Homebrew](https://img.shields.io/badge/Homebrew-Casks%20%26%20Formulae-FBBF24?style=for-the-badge&logo=homebrew&logoColor=black)](https://brew.sh)
-[![License](https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge)](LICENSE)
+> **The free, open-source Ninite for macOS.** Visually select Mac apps & developer tools from **11,000+ Homebrew packages**, then generate one-line Terminal commands, official `Brewfile`s, or automated Bash scripts — or run everything in 1 click with the **native macOS desktop app**. *(Formerly MacBrew)*
 
 <p align="center">
-  <img src="assets/preview.jpg" alt="MacBrew App Preview" width="100%" style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+  <a href="https://macbrew-neon.vercel.app"><img src="https://img.shields.io/badge/Live_Web_App-BulkBrew_Web-0EA5E9?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Web App"></a>
+  <a href="https://github.com/dvigo/macbrew/releases/latest"><img src="https://img.shields.io/github/v/release/dvigo/macbrew?style=for-the-badge&color=22C55E&label=Desktop%20App" alt="Latest Release"></a>
+  <a href="https://brew.sh"><img src="https://img.shields.io/badge/Homebrew-11%2C000%2B_Packages-FBBF24?style=for-the-badge&logo=homebrew&logoColor=black" alt="Homebrew"></a>
+  <a href="https://apple.com"><img src="https://img.shields.io/badge/macOS-Apple_Silicon_%26_Intel-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS"></a>
+  <img src="https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge" alt="MIT License">
+</p>
+
+<p align="center">
+  <a href="https://macbrew-neon.vercel.app"><strong>🚀 Launch Web App (EN)</strong></a> &nbsp;·&nbsp;
+  <a href="https://macbrew-neon.vercel.app/es"><strong>🇪🇸 Abrir Web App (ES)</strong></a> &nbsp;·&nbsp;
+  <a href="https://macbrew-neon.vercel.app/ninite-for-mac"><strong>⚡ Ninite for Mac</strong></a> &nbsp;·&nbsp;
+  <a href="https://macbrew-neon.vercel.app/brewfile-generator"><strong>📦 Brewfile Generator</strong></a> &nbsp;·&nbsp;
+  <a href="https://macbrew-neon.vercel.app/new-mac-setup"><strong>💻 New Mac Setup</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://macbrew-neon.vercel.app">
+    <img src="assets/preview.jpg" alt="BulkBrew App Preview" width="100%">
+  </a>
 </p>
 
 ---
 
-## ✨ Features
+## ✨ Key Features
 
-- ⚡ **Curated Application Directory**: 50+ popular macOS applications & CLI utilities with high-resolution official logos and brand glow indicators.
-- 🌐 **Universal Homebrew Search (11,000+ Packages)**: Live integration with Homebrew's official API (`formulae.brew.sh`). Easily search and add **any** Homebrew `cask` or `formula` with zero-scroll instant placement.
-- 🚀 **1-Click Preset Setup Bundles**: Pre-configured app bundles for *Full-Stack Developers, DevOps & Cloud Engineers, Designers & Creatives, Power Users, and Minimalists*.
+- ⚡ **Curated App Catalog**: 50+ popular macOS apps & CLI tools organized by category with crisp logos and visual selection cards.
+- 🌐 **Universal Homebrew Search (11,000+ Packages)**: Live integration with Homebrew's official API (`formulae.brew.sh`) to search and add **any** `cask` or `formula` instantly.
+- 🚀 **1-Click Setup Presets**: Ready-made bundles for *Full-Stack Dev*, *DevOps & Cloud*, *Designer / Creative*, *Mac Power User*, and *Minimalist Essential*.
+- 💻 **Native macOS Desktop App**: Execute installations and uninstallations directly with live terminal output — no manual copy-paste required.
+- 🗑️ **Bulk Uninstall Mode (`--zap`)**: Switch from Install Mode to Uninstall Mode to remove multiple apps cleanly, including leftover preferences and caches with `--zap`.
+- 📥 **Detect & Import Installed Apps**: Paste `brew list --cask | pbcopy` to highlight your current Mac setup, share it, or bulk-clean old apps.
 - 📦 **Multi-Format Export Engine**:
-  - **One-Liner Command**: Ready to copy-paste directly into macOS Terminal.
-  - **Brewfile (`brew bundle`)**: Official Homebrew Bundle format (`cask "google-chrome"`, `brew "git"`).
-  - **Interactive Shell Script (`install.sh`)**: Self-contained bash script featuring MacBrew ASCII banner, automatic Homebrew installation check, colored progress indicators, and custom flags (`--no-quarantine`, `brew cleanup`, `brew upgrade`).
-- 🔗 **Shareable URL Configuration**: Share team onboarding configurations via URL parameters (e.g. `?apps=visual-studio-code,docker,slack,git,node`).
-- 📚 **Built-in Documentation**: Includes a complete `docs.html` guide covering Homebrew concepts, Casks vs Formulae, advanced flags, and FAQs.
+  - **Terminal One-Liner**: Copy and paste straight into macOS Terminal.
+  - **Official `Brewfile`**: Standard Homebrew Bundle format (`brew bundle`).
+  - **Standalone Bash Script (`install.sh` / `uninstall.sh`)**: Checks and installs Homebrew automatically if missing, with optional `brew cleanup` and `brew upgrade`.
+- 🔗 **Shareable Setup URLs**: Share team onboarding stacks or your personal Mac setup via URL parameters (e.g. `?apps=visual-studio-code,docker,slack,git,node`).
+- 🌍 **Bilingual & Privacy-First**: Available in English and Spanish, Light & Dark themes, zero cookies, zero accounts required.
 
 ---
 
-## 🚀 Quick Start
+## 💻 Install the Desktop App (macOS)
 
-### 1. Open Directly in Browser
-Since MacBrew is built with standard ES6 modules and modern Vanilla CSS, no build steps or Node.js dependencies are required.
-
-Simply open `index.html` in your favorite web browser:
+### Option 1: Install via Homebrew (Recommended)
 ```bash
-open index.html
+brew tap dvigo/macbrew https://github.com/dvigo/macbrew && brew install --cask --force macbrew
 ```
 
-### 2. Or Serve via HTTP Server
+### Option 2: Direct `.dmg` Download
+Download the latest release from [GitHub Releases](https://github.com/dvigo/macbrew/releases/latest).
+
+> **macOS Gatekeeper Note:** If you install from the direct `.dmg`, run `xattr -cr /Applications/MacBrew.app` in Terminal or Right-Click → Open on first launch.
+
+---
+
+## 🌐 Use the Web App (No Install Needed)
+
+Open **[https://macbrew-neon.vercel.app](https://macbrew-neon.vercel.app)** directly in any browser:
+
+1. **Select Applications**: Pick from curated categories, apply a 1-click preset, or search 11,000+ Homebrew packages.
+2. **Choose Mode**: Use **Install Mode** for a fresh Mac or **Uninstall Mode** to clean up apps.
+3. **Export Your Installer**: Click **"Get Installer"** to copy the one-liner, download a `Brewfile`, or download `install.sh`.
+4. **Run in Terminal**:
+   ```bash
+   chmod +x install.sh && ./install.sh
+   ```
+
+---
+
+## 🛠️ Run Locally from Source
+
+BulkBrew is built with zero-dependency vanilla HTML, CSS, and ES6 modules — no build step required:
+
 ```bash
+git clone https://github.com/dvigo/macbrew.git
+cd macbrew
 python3 -m http.server 8080
 ```
-Then visit [`http://localhost:8080`](http://localhost:8080) in your browser.
-
----
-
-## 🛠️ How It Works
-
-1. **Select Applications**: Browse categories or search for any package (e.g., `ffmpeg`, `htop`, `neovim`, `vs-code`).
-2. **Review Selections**: Use the floating bottom bar to review selected count.
-3. **Get Your Installer**: Click **"Obtener Instalador"** to choose your export format:
-   - Copy terminal one-liner.
-   - Download official `Brewfile`.
-   - Download executable `install.sh` bash script.
-4. **Execute in Terminal**:
-   ```bash
-   chmod +x install.sh
-   ./install.sh
-   ```
+Then visit `http://localhost:8080`.
 
 ---
 
@@ -65,11 +89,9 @@ Then visit [`http://localhost:8080`](http://localhost:8080) in your browser.
 ```bash
 #!/bin/bash
 # =============================================================================
-# MacBrew — Automated Installation Script for macOS
-# Generated at: https://macbrew.app
+# BulkBrew — Automated Installation Script for macOS
+# Generated at: https://macbrew-neon.vercel.app
 # =============================================================================
-
-set -e
 
 # 1. Verify Homebrew Installation
 if ! command -v brew &> /dev/null; then
@@ -81,12 +103,10 @@ fi
 brew install "git" "node" "python"
 
 # 3. Install macOS Cask Applications
-brew install --cask --no-quarantine "google-chrome" "visual-studio-code" "docker" "slack"
+brew install --cask "google-chrome" "visual-studio-code" "docker" "slack"
 
 # 4. Cleanup Temp Cache
 brew cleanup
-
-echo "🎉 MacBrew installation completed successfully!"
 ```
 
 ---
@@ -95,18 +115,30 @@ echo "🎉 MacBrew installation completed successfully!"
 
 ```
 .
-├── index.html              # Main MacBrew web application interface
-├── styles.css              # macOS Sequoia dark mode & glassmorphism stylesheet
-├── docs.html               # Comprehensive user documentation and Homebrew guide
-├── docs.css                # Documentation layout stylesheet
+├── index.html               # Main BulkBrew web application (English)
+├── docs.html                # User documentation & Homebrew guide (English)
+├── privacy.html             # Cookie-free privacy policy (English)
+├── ninite-for-mac.html      # Dedicated SEO guide: Ninite alternative for macOS
+├── brewfile-generator.html  # Dedicated SEO guide: Visual Brewfile generator
+├── new-mac-setup.html       # Dedicated SEO guide: New Mac setup checklist
+├── es/                      # Spanish localized pages (index, docs, privacy)
+├── styles.css               # macOS dark/light glassmorphism stylesheet
+├── docs.css                 # Documentation & SEO guides stylesheet
+├── Casks/macbrew.rb         # Homebrew Cask formula for Desktop App
+├── .github/workflows/       # GitHub Pages automated deployment workflow
+├── assets/                  # Preview banner and app icon
+├── robots.txt               # Search engine crawl rules
+├── sitemap.xml              # Bilingual & SEO pages sitemap
 ├── js/
-│   ├── app.js              # Core application controller & event logic
+│   ├── app.js               # Core application controller & Homebrew API search
+│   ├── theme.js             # Light / Dark mode switcher
+│   ├── i18n/translations.js # English & Spanish translations
 │   ├── data/
-│   │   ├── apps.js         # Curated catalog of macOS apps & CLI tools
-│   │   ├── presets.js      # Pre-configured developer setup bundles
-│   │   └── icons.js        # High-definition vector SVG icon dictionary
+│   │   ├── apps.js          # Curated catalog of macOS apps & CLI tools
+│   │   ├── presets.js       # 1-click developer & power-user presets
+│   │   └── icons.js         # Vector SVG icon dictionary
 │   └── utils/
-│       └── generator.js    # Commands, Brewfiles, and install.sh script generator
+│       └── generator.js     # One-liner, Brewfile, and install/uninstall script generator
 └── README.md
 ```
 
@@ -114,7 +146,7 @@ echo "🎉 MacBrew installation completed successfully!"
 
 ## 🤝 Contributing
 
-Contributions are welcome! Feel free to submit pull requests or open issues to add new apps, categories, or features.
+Contributions are welcome! Feel free to open an issue or submit a pull request to suggest new curated apps, presets, translations, or features.
 
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
@@ -126,4 +158,4 @@ Contributions are welcome! Feel free to submit pull requests or open issues to a
 
 ## 📜 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the **MIT License**.

@@ -1,4 +1,4 @@
-// High-quality vector SVG icons for MacBrew apps
+// High-quality vector SVG icons for BulkBrew apps
 
 export const APP_ICONS = {
   'google-chrome': `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#4285F4"/><circle cx="12" cy="12" r="4" fill="#FFFFFF"/><circle cx="12" cy="12" r="3" fill="#4285F4"/><path d="M12 2a10 10 0 0 1 8.66 5H12v5z" fill="#EA4335"/><path d="M3.34 7a10 10 0 0 1 8.66-5v10l-4.33 7.5z" fill="#34A853"/><path d="M12 22a10 10 0 0 1-8.66-15H12l4.33 7.5z" fill="#FBBC05"/></svg>`,

@@ -3,8 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MacBrew — El instalador definitivo de aplicaciones para macOS</title>
-  <meta name="description" content="Selecciona tus aplicaciones de Mac favoritas y genera al instante un comando de Terminal, Brewfile o script de instalación con Homebrew.">
+  <title>BulkBrew — Instalador masivo de aplicaciones para macOS (Ninite para Mac)</title>
+  <meta name="description" content="BulkBrew es el Ninite gratuito y open-source para Mac. Selecciona entre más de 11.000 paquetes de Homebrew y genera un comando, Brewfile, script de instalación/desinstalación o usa la app nativa.">
+  <meta name="keywords" content="BulkBrew, instalar apps Mac en bloque, Ninite para Mac, Homebrew GUI, generador Brewfile, configurar Mac nuevo, instalar aplicaciones macOS">
+  <meta name="theme-color" content="#0B0F19">
+  <link rel="canonical" href="https://macbrew-neon.vercel.app/es">
+  <link rel="alternate" hreflang="es" href="https://macbrew-neon.vercel.app/es">
+  <link rel="alternate" hreflang="en" href="https://macbrew-neon.vercel.app/">
+  <link rel="alternate" hreflang="x-default" href="https://macbrew-neon.vercel.app/">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BulkBrew">
+  <meta property="og:url" content="https://macbrew-neon.vercel.app/es">
+  <meta property="og:title" content="BulkBrew — Instalador masivo de apps para macOS">
+  <meta property="og:description" content="El Ninite open-source para Mac. Elige entre +11.000 apps y herramientas de Homebrew, genera comandos, Brewfiles o scripts, o instala en 1 clic con la app nativa.">
+  <meta property="og:image" content="https://macbrew-neon.vercel.app/assets/preview.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Interfaz visual de BulkBrew para instalar aplicaciones en bloque en macOS">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BulkBrew — Instalador masivo de apps para macOS">
+  <meta name="twitter:description" content="El Ninite open-source para Mac. Selecciona apps de macOS y paquetes de Homebrew, genera Brewfiles o scripts y comparte tu setup por enlace.">
+  <meta name="twitter:image" content="https://macbrew-neon.vercel.app/assets/preview.jpg">
+  <meta name="twitter:image:alt" content="Interfaz visual de BulkBrew para instalar aplicaciones en bloque en macOS">
+
+  <!-- Structured Data (SEO: SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BulkBrew",
+        "alternateName": "MacBrew",
+        "operatingSystem": "macOS",
+        "applicationCategory": "DeveloperApplication",
+        "softwareVersion": "1.1.0",
+        "url": "https://macbrew-neon.vercel.app/es",
+        "downloadUrl": "https://github.com/dvigo/macbrew/releases/latest",
+        "image": "https://macbrew-neon.vercel.app/assets/preview.jpg",
+        "description": "Instalador y desinstalador masivo gratuito y open-source para macOS impulsado por Homebrew. Genera comandos, Brewfiles, scripts bash o ejecuta todo en 1 clic con la app nativa.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿BulkBrew es como Ninite para Mac?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. BulkBrew es una alternativa gratuita y open-source a Ninite para macOS basada en Homebrew, con más de 11.000 apps y herramientas CLI, exportación a Brewfile y modo desinstalación profunda."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Necesito tener Homebrew instalado antes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. El script install.sh generado comprueba automáticamente si Homebrew está instalado y lo instala por ti antes de descargar tus aplicaciones."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Funciona en Mac con Apple Silicon (M1, M2, M3, M4) e Intel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Homebrew descarga automáticamente binarios nativos ARM64 para Apple Silicon o x86_64 para procesadores Intel."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,8 +104,8 @@
         <a href="index.html" class="brand">
           <div class="brand-icon">🍺</div>
           <div class="brand-text">
-            <span class="brand-name">MacBrew</span>
-            <span class="brand-tag">v1.0</span>
+            <span class="brand-name">BulkBrew</span>
+            <span class="brand-tag">v1.1</span>
           </div>
         </a>
 
@@ -35,7 +116,7 @@
         </div>
 
         <div class="header-actions">
-          <button id="install-app-btn" class="btn btn-secondary web-only-btn" title="Instalar MacBrew App de Escritorio">
+          <button id="install-app-btn" class="btn btn-secondary web-only-btn" title="Instalar BulkBrew App de Escritorio">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             <span data-i18n="installAppBtn">Instalar App</span>
           </button>
@@ -63,8 +144,16 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-header">
+          <div class="hero-eyebrow">✨ El Ninite gratuito y open-source para macOS · Impulsado por Homebrew</div>
           <h1 id="hero-main-title">Instala todo tu software de Mac en <span>bloque</span></h1>
-          <p id="hero-main-sub">Selecciona tus aplicaciones preferidas y obtén tu script ejecutable o Brewfile al instante usando Homebrew.</p>
+          <p id="hero-main-sub">Elige entre apps populares o busca en más de 11.000 paquetes de Homebrew. Genera un comando, Brewfile oficial o script Bash en segundos.</p>
+
+          <div class="hero-trust-strip" aria-label="Ventajas principales">
+            <span class="trust-pill">⚡ +11.000 paquetes Homebrew</span>
+            <span class="trust-pill">📦 Comando, Brewfile y Bash</span>
+            <span class="trust-pill">🗑️ Desinstalación profunda (--zap)</span>
+            <span class="trust-pill">🔒 Sin cookies · Open Source MIT</span>
+          </div>
           
           <!-- Mode Switcher (Install vs Uninstall) -->
           <div class="mode-switcher-container">
@@ -123,7 +212,7 @@
       <div class="modal-card">
         <div class="modal-header">
           <div>
-            <h2 class="modal-title" id="modal-title-text" data-i18n="modalTitle">Tu Instalador MacBrew</h2>
+            <h2 class="modal-title" id="modal-title-text" data-i18n="modalTitle">Tu Instalador BulkBrew</h2>
             <p class="modal-subtitle" id="modal-subtitle-text" data-i18n="modalSubtitle">Elige el formato de instalación que prefieras</p>
           </div>
           <button id="close-modal-btn" class="close-modal-btn">&times;</button>
@@ -210,7 +299,7 @@
                 <span class="terminal-dot yellow"></span>
                 <span class="terminal-dot green"></span>
               </div>
-              <span class="terminal-title">Ejecución Directa de Terminal MacBrew</span>
+              <span class="terminal-title">Ejecución Directa de Terminal BulkBrew</span>
             </div>
             <pre id="terminal-output-content" class="terminal-output">Listo para ejecutar la instalación de Homebrew...</pre>
           </div>
@@ -224,7 +313,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>Descargar install.sh</span>
             </button>
-            <span class="curl-tip">O ejecutar directamente: <code>curl -sSL https://macbrew.app/install.sh | bash</code></span>
+            <span class="curl-tip">Ejecuta en Terminal: <code>chmod +x install.sh &amp;&amp; ./install.sh</code></span>
           </div>
         </div>
 
@@ -290,13 +379,103 @@
       </div>
     </div>
 
+    <!-- Secciones de Landing, Cómo funciona y FAQ SEO (Solo Web) -->
+    <section class="landing-sections" aria-label="Sobre BulkBrew">
+      <div class="container">
+        <!-- Cómo funciona -->
+        <div class="landing-block">
+          <div class="landing-block-header">
+            <span class="landing-kicker">Cómo funciona</span>
+            <h2>Configura cualquier Mac en 3 pasos sencillos</h2>
+            <p>Olvídate de descargar decenas de archivos <code>.dmg</code> uno por uno. BulkBrew convierte Homebrew en un instalador visual en 1 clic.</p>
+          </div>
+          <div class="how-it-works-grid">
+            <article class="landing-card">
+              <div class="landing-step-num">01</div>
+              <h3>Elige apps o carga un preset</h3>
+              <p>Selecciona entre +50 apps esenciales, carga un paquete en 1 clic (Full-Stack, DevOps, Diseño, Power User) o busca en vivo entre <strong>+11.000 paquetes de Homebrew</strong>.</p>
+            </article>
+            <article class="landing-card">
+              <div class="landing-step-num">02</div>
+              <h3>Exporta o ejecuta en 1 clic</h3>
+              <p>Copia un comando de Terminal, descarga un <code>Brewfile</code> oficial, exporta tu script <code>install.sh</code> o ejecuta todo directamente con la app nativa de macOS.</p>
+            </article>
+            <article class="landing-card">
+              <div class="landing-step-num">03</div>
+              <h3>Comparte tu setup por URL</h3>
+              <p>Genera un enlace directo (<code>?apps=...</code>) para el onboarding de tu equipo o importa tus apps actuales con <code>brew list --cask | pbcopy</code>.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Por qué BulkBrew -->
+        <div class="landing-block">
+          <div class="landing-block-header">
+            <span class="landing-kicker">Por qué BulkBrew</span>
+            <h2>Pensado para Mac nuevos, formateos limpios y equipos tech</h2>
+          </div>
+          <div class="value-grid">
+            <article class="value-card">
+              <div class="value-icon">🚀</div>
+              <h3>Mac nuevo en minutos</h3>
+              <p>Automatiza navegadores, editores, Docker, Raycast y herramientas CLI sin arrastrar iconos a Aplicaciones uno por uno.</p>
+            </article>
+            <article class="value-card">
+              <div class="value-icon">🔗</div>
+              <h3>Onboarding en 1 enlace</h3>
+              <p>Envía a cada nueva incorporación un enlace de BulkBrew con todo el stack preseleccionado. Sin registros ni cuentas.</p>
+            </article>
+            <article class="value-card">
+              <div class="value-icon">🗑️</div>
+              <h3>Desinstalación profunda</h3>
+              <p>Cambia al Modo Desinstalación y activa <code>--zap</code> para eliminar apps en bloque junto a cachés y preferencias residuales.</p>
+            </article>
+            <article class="value-card">
+              <div class="value-icon">🔒</div>
+              <h3>Open Source y privado</h3>
+              <p>100 % en tu navegador, licencia MIT y cero cookies. Cada comando usa paquetes oficiales de Homebrew auditables antes de ejecutar.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Preguntas frecuentes -->
+        <div class="landing-block">
+          <div class="landing-block-header">
+            <span class="landing-kicker">FAQ</span>
+            <h2>Preguntas frecuentes</h2>
+          </div>
+          <div class="landing-faq-list">
+            <details class="landing-faq-item">
+              <summary>¿BulkBrew es como Ninite para Mac?</summary>
+              <p>Sí. BulkBrew ofrece la misma experiencia visual de instalación masiva que Ninite en Windows, creada específicamente para macOS sobre Homebrew, con más de 11.000 paquetes, exportación a Brewfile y desinstalación en bloque. <a href="../ninite-for-mac.html">Ver comparativa Ninite para Mac &rarr;</a></p>
+            </details>
+            <details class="landing-faq-item">
+              <summary>¿Necesito tener Homebrew instalado antes?</summary>
+              <p>No hace falta. El script <code>install.sh</code> comprueba automáticamente si Homebrew está instalado y lo instala antes de descargar tus aplicaciones seleccionadas.</p>
+            </details>
+            <details class="landing-faq-item">
+              <summary>¿Funciona en Apple Silicon (M1/M2/M3/M4) e Intel?</summary>
+              <p>Sí, al 100 %. Homebrew descarga automáticamente versiones nativas ARM64 para Apple Silicon y x86_64 para Mac Intel.</p>
+            </details>
+            <details class="landing-faq-item">
+              <summary>¿Puedo generar un Brewfile para mi repositorio de dotfiles?</summary>
+              <p>Sí. Haz clic en <strong>Obtener Instalador &rarr; Brewfile</strong> para copiar o descargar un archivo estándar listo para <code>brew bundle</code>. <a href="../brewfile-generator.html">Ver guía de Brewfile Generator &rarr;</a></p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Footer -->
     <footer class="app-footer">
       <div class="container footer-content">
-        <p>MacBrew — Creado con ❤️ para usuarios avanzados y desarrolladores de macOS.</p>
+        <p><strong>BulkBrew</strong> — Instalador masivo gratuito y open-source para macOS.</p>
         <div class="footer-links">
+          <a href="../ninite-for-mac.html">Ninite for Mac</a>
+          <a href="../brewfile-generator.html">Brewfile Generator</a>
+          <a href="../new-mac-setup.html">New Mac Setup</a>
           <a href="docs.html">Documentación</a>
-          <a href="privacy.html">Política de Privacidad</a>
+          <a href="privacy.html">Privacidad</a>
           <a href="https://github.com/dvigo/macbrew" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
@@ -350,7 +529,7 @@
         <div class="modal-header install-app-header">
           <div class="install-app-header-icon">💻</div>
           <div>
-            <h2 class="modal-title" data-i18n="installAppTitle">Instalar MacBrew App de Escritorio</h2>
+            <h2 class="modal-title" data-i18n="installAppTitle">Instalar BulkBrew App de Escritorio</h2>
             <p class="modal-subtitle" data-i18n="installAppSubtitle">Obtén la aplicación nativa para macOS con motor de instalación de Homebrew en 1 clic.</p>
           </div>
         </div>
@@ -362,7 +541,7 @@
               <span class="install-option-badge">Recomendado</span>
               <h3>🍺 Instalar vía Homebrew</h3>
             </div>
-            <p class="install-option-desc">Ejecuta este comando en la Terminal de tu Mac para instalar MacBrew directamente en tu carpeta de Aplicaciones:</p>
+            <p class="install-option-desc">Ejecuta este comando en la Terminal de tu Mac para instalar la app de escritorio directamente en tu carpeta de Aplicaciones:</p>
             <div class="share-input-wrapper">
               <input type="text" id="brew-install-cmd-input" value="brew tap dvigo/macbrew https://github.com/dvigo/macbrew && brew install --cask --force macbrew" readonly>
               <button id="copy-brew-cask-cmd-btn" class="btn btn-primary share-copy-btn">
@@ -377,7 +556,7 @@
             <div class="install-option-header">
               <h3>📦 Descargar Paquete DMG macOS</h3>
             </div>
-            <p class="install-option-desc">Descarga el instalador ejecutable `.dmg` universal para Apple Silicon (M1/M2/M3/M4) y Mac Intel:</p>
+            <p class="install-option-desc">Descarga el instalador ejecutable <code>.dmg</code> para Mac con Apple Silicon (M1/M2/M3/M4):</p>
             <a href="https://github.com/dvigo/macbrew/releases/latest/download/MacBrew-1.1.0-arm64.dmg" class="btn btn-secondary direct-dmg-btn" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>Descargar Última Versión DMG (v1.1.0)</span>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MacBrew — Documentation Stylesheet
+   BulkBrew — Documentation Stylesheet
    ========================================================================== */
 
 .nav-links {
@@ -351,4 +351,64 @@
   .docs-sidebar {
     position: static;
   }
+}
+
+/* Light Mode Support for Documentation & SEO Guide Pages */
+body.light .docs-sidebar,
+body.light .concept-box,
+body.light .step-item,
+body.light .format-card,
+body.light .docs-table,
+body.light .faq-item {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+body.light .docs-section h1,
+body.light .docs-section h2,
+body.light .concept-box h3,
+body.light .step-body h3,
+body.light .format-card h3,
+body.light .docs-table th,
+body.light .faq-item summary {
+  color: #0f172a;
+}
+
+body.light .docs-section p,
+body.light .docs-section p.lead,
+body.light .docs-table td,
+body.light .sidebar-link,
+body.light .nav-link {
+  color: #475569;
+}
+
+body.light .nav-link:hover,
+body.light .sidebar-link:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+body.light .nav-link.active,
+body.light .sidebar-link.active {
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.1);
+}
+
+body.light .docs-table th {
+  background: #f8fafc;
+}
+
+body.light .docs-table td code {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0284c7;
+}
+
+body.light .info-card {
+  background: rgba(2, 132, 199, 0.07);
+  border-color: rgba(2, 132, 199, 0.25);
+}
+
+body.light .info-card strong {
+  color: #0284c7;
 }

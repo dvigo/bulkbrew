@@ -1,8 +1,8 @@
-// MacBrew Global Floating Bottom-Right Theme Switcher (Dark / Light)
+// BulkBrew Global Floating Bottom-Right Theme Switcher (Dark / Light)
 
 (function () {
   function getPreferredTheme() {
-    const saved = localStorage.getItem('macbrew-theme');
+    const saved = localStorage.getItem('bulkbrew-theme') || localStorage.getItem('macbrew-theme');
     if (saved) return saved;
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }
@@ -13,12 +13,12 @@
       document.documentElement.classList.add('light');
       document.documentElement.classList.remove('dark');
       if (document.body) document.body.classList.add('light');
-      localStorage.setItem('macbrew-theme', 'light');
+      localStorage.setItem('bulkbrew-theme', 'light');
     } else {
       document.documentElement.classList.remove('light');
       document.documentElement.classList.add('dark');
       if (document.body) document.body.classList.remove('light');
-      localStorage.setItem('macbrew-theme', 'dark');
+      localStorage.setItem('bulkbrew-theme', 'dark');
     }
     updateButtons();
   }

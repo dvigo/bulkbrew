@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://macbrew-neon.vercel.app/sitemap.xml

@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Documentación — MacBrew (Guía de Uso y Homebrew)</title>
-  <meta name="description" content="Aprende a usar MacBrew para instalar aplicaciones en bloque en macOS utilizando Homebrew, Brewfiles y scripts automatizados.">
+  <title>Documentación — BulkBrew (Guía de Uso y Homebrew)</title>
+  <meta name="description" content="Aprende a usar BulkBrew para instalar aplicaciones en bloque en macOS utilizando Homebrew, Brewfiles y scripts automatizados.">
+  <link rel="canonical" href="https://macbrew-neon.vercel.app/es/docs">
+  <link rel="alternate" hreflang="es" href="https://macbrew-neon.vercel.app/es/docs">
+  <link rel="alternate" hreflang="en" href="https://macbrew-neon.vercel.app/docs">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://macbrew-neon.vercel.app/es/docs">
+  <meta property="og:title" content="Documentación de BulkBrew — Guía de Uso y Homebrew">
+  <meta property="og:description" content="Aprende a usar BulkBrew para instalar aplicaciones en bloque en macOS utilizando Homebrew, Brewfiles y scripts automatizados.">
+  <meta property="og:image" content="https://macbrew-neon.vercel.app/assets/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +33,7 @@
         <a href="index.html" class="brand">
           <div class="brand-icon">🍺</div>
           <div class="brand-text">
-            <span class="brand-name">MacBrew</span>
+            <span class="brand-name">BulkBrew</span>
             <span class="brand-tag">Docs</span>
           </div>
         </a>
@@ -47,7 +56,7 @@
       <aside class="docs-sidebar">
         <nav class="sidebar-nav">
           <span class="sidebar-title">Contenido</span>
-          <a href="#introduccion" class="sidebar-link active">1. Introducción a MacBrew</a>
+          <a href="#introduccion" class="sidebar-link active">1. Introducción a BulkBrew</a>
           <a href="#homebrew-conceptos" class="sidebar-link">2. Casks vs Formulas</a>
           <a href="#pasos-uso" class="sidebar-link">3. Guía de Uso Paso a Paso</a>
           <a href="#formatos-exportacion" class="sidebar-link">4. Formatos de Exportación</a>
@@ -61,14 +70,14 @@
       <main class="docs-content">
         <!-- Section 1 -->
         <section id="introduccion" class="docs-section">
-          <h1>Documentación y Guía de Uso de <span>MacBrew</span></h1>
-          <p class="lead">MacBrew es la herramienta definitiva para automatizar la configuración inicial de cualquier Mac nuevo o migración de equipo mediante Homebrew.</p>
+          <h1>Documentación y Guía de Uso de <span>BulkBrew</span></h1>
+          <p class="lead">BulkBrew es la herramienta definitiva para automatizar la configuración inicial de cualquier Mac nuevo o migración de equipo mediante Homebrew.</p>
           
           <div class="info-card">
             <div class="info-card-icon">💡</div>
             <div>
-              <strong>¿Por qué usar MacBrew?</strong>
-              <p>Evita descargar manualmente decenas de archivos <code>.dmg</code> o <code>.pkg</code> desde páginas web individuales. Con MacBrew, seleccionas lo que necesitas en una interfaz visual y obtienes un comando único o script ejecutable que instala todo automáticamente.</p>
+              <strong>¿Por qué usar BulkBrew?</strong>
+              <p>Evita descargar manualmente decenas de archivos <code>.dmg</code> o <code>.pkg</code> desde páginas web individuales. Con BulkBrew, seleccionas lo que necesitas en una interfaz visual y obtienes un comando único o script ejecutable que instala todo automáticamente.</p>
             </div>
           </div>
         </section>
@@ -76,7 +85,7 @@
         <!-- Section 2 -->
         <section id="homebrew-conceptos" class="docs-section">
           <h2>2. ¿Qué es Homebrew, Cask y Formula?</h2>
-          <p>MacBrew genera instrucciones estandarizadas compatibles con <strong>Homebrew</strong>, el gestor de paquetes por excelencia para macOS.</p>
+          <p>BulkBrew genera instrucciones estandarizadas compatibles con <strong>Homebrew</strong>, el gestor de paquetes por excelencia para macOS.</p>
           
           <div class="concepts-grid">
             <div class="concept-box">
@@ -218,13 +227,13 @@ cask "slack"</code></pre>
         <!-- Section 6 -->
         <section id="compartir-equipos" class="docs-section">
           <h2>6. Compartir Configuración en Equipo</h2>
-          <p>MacBrew permite guardar y compartir listas de aplicaciones a través de la URL sin necesidad de crear cuenta ni guardar en base de datos.</p>
+          <p>BulkBrew permite guardar y compartir listas de aplicaciones a través de la URL sin necesidad de crear cuenta ni guardar en base de datos.</p>
           <div class="info-card">
             <div class="info-card-icon">🔗</div>
             <div>
               <strong>Enlace Dinámico de Selección</strong>
               <p>Haz clic en el botón <strong>"Compartir"</strong> en la barra superior. Se copiará al portapapeles una URL con los parámetros codificados:</p>
-              <code>https://macbrew.app/?apps=visual-studio-code,docker,slack,git,node</code>
+              <code>https://macbrew-neon.vercel.app/?apps=visual-studio-code,docker,slack,git,node</code>
             </div>
           </div>
         </section>
@@ -235,8 +244,8 @@ cask "slack"</code></pre>
 
           <div class="faq-list">
             <details class="faq-item">
-              <summary>¿MacBrew es gratis y de código abierto?</summary>
-              <p>Sí, MacBrew es totalmente gratuito y abierto. No requiere registro ni suscripción.</p>
+              <summary>¿BulkBrew es gratis y de código abierto?</summary>
+              <p>Sí, BulkBrew es totalmente gratuito y abierto. No requiere registro ni suscripción.</p>
             </details>
 
             <details class="faq-item">
@@ -259,7 +268,7 @@ cask "slack"</code></pre>
     <!-- Footer -->
     <footer class="app-footer">
       <div class="container footer-content">
-        <p>MacBrew — Creado con ❤️ para usuarios avanzados y desarrolladores de macOS.</p>
+        <p>BulkBrew — Creado con ❤️ para usuarios avanzados y desarrolladores de macOS.</p>
         <div class="footer-links">
           <a href="docs.html">Documentación</a>
           <a href="privacy.html">Política de Privacidad</a>

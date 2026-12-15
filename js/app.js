@@ -1,4 +1,4 @@
-// MacBrew Main Application Logic with i18n (English & Spanish)
+// BulkBrew Main Application Logic with i18n (English & Spanish)
 
 import { CATEGORIES, APPS } from './data/apps.js';
 import { PRESETS } from './data/presets.js';
@@ -6,7 +6,7 @@ import { APP_ICONS } from './data/icons.js';
 import { TRANSLATIONS } from './i18n/translations.js';
 import { generateOneLiner, generateUninstallOneLiner, generateUninstallScript, generateBrewfile, generateInstallScript } from './utils/generator.js';
 
-class MacBrewApp {
+class BulkBrewApp {
   constructor() {
     // Detect active page language ('en' or 'es')
     const htmlLang = document.documentElement.lang;
@@ -56,8 +56,13 @@ class MacBrewApp {
     this.initNativeIntegration();
   }
 
+  getNativeBridge() {
+    return window.bulkbrewNative || window.macbrewNative || null;
+  }
+
   initNativeIntegration() {
-    if (window.macbrewNative && window.macbrewNative.isNative) {
+    const nativeBridge = this.getNativeBridge();
+    if (nativeBridge && nativeBridge.isNative) {
       document.body.classList.add('is-desktop-app');
       
       const installAppBtn = document.getElementById('install-app-btn');
@@ -71,8 +76,8 @@ class MacBrewApp {
       }
 
       // Automatically fetch installed casks in Desktop app mode
-      if (typeof window.macbrewNative.getInstalledCasks === 'function') {
-        window.macbrewNative.getInstalledCasks().then(installedList => {
+      if (typeof nativeBridge.getInstalledCasks === 'function') {
+        nativeBridge.getInstalledCasks().then(installedList => {
           if (Array.isArray(installedList) && installedList.length > 0) {
             this.parseInstalledInput(installedList.join('\n'), false);
           }
@@ -81,7 +86,7 @@ class MacBrewApp {
         });
       }
 
-      window.macbrewNative.onBrewOutput((data) => {
+      nativeBridge.onBrewOutput((data) => {
         const terminalOutput = document.getElementById('terminal-output-content');
         if (!terminalOutput) return;
 
@@ -100,7 +105,8 @@ class MacBrewApp {
   }
 
   executeNativeInstall() {
-    if (!window.macbrewNative) return;
+    const nativeBridge = this.getNativeBridge();
+    if (!nativeBridge) return;
 
     const panel = document.getElementById('terminal-execution-panel');
     const content = document.getElementById('terminal-output-content');
@@ -111,16 +117,16 @@ class MacBrewApp {
     if (this.currentMode === 'uninstall') {
       if (content) content.textContent = '🗑️ Launching Homebrew uninstallation directly on your Mac...\n\n';
       const cmd = generateUninstallOneLiner(selectedApps, this.optZap);
-      window.macbrewNative.executeBrew(cmd);
+      nativeBridge.executeBrew(cmd);
     } else {
       if (content) content.textContent = '🚀 Launching Homebrew installation directly on your Mac...\n\n';
       const cmd = generateInstallScript(selectedApps, this.scriptOptions);
-      window.macbrewNative.executeBrew(cmd);
+      nativeBridge.executeBrew(cmd);
     }
   }
 
   initTheme() {
-    const savedTheme = localStorage.getItem('macbrew-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    const savedTheme = localStorage.getItem('bulkbrew-theme') || localStorage.getItem('macbrew-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     this.setTheme(savedTheme);
 
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
@@ -137,12 +143,12 @@ class MacBrewApp {
       document.documentElement.classList.add('light');
       document.documentElement.classList.remove('dark');
       document.body.classList.add('light');
-      localStorage.setItem('macbrew-theme', 'light');
+      localStorage.setItem('bulkbrew-theme', 'light');
     } else {
       document.documentElement.classList.remove('light');
       document.documentElement.classList.add('dark');
       document.body.classList.remove('light');
-      localStorage.setItem('macbrew-theme', 'dark');
+      localStorage.setItem('bulkbrew-theme', 'dark');
     }
     this.updateThemeButtonIcon();
   }
@@ -1006,7 +1012,8 @@ class MacBrewApp {
     if (titleEl) titleEl.textContent = isUninstall ? this.t('uninstallModalTitle') : this.t('modalTitle');
     if (subTitleEl) subTitleEl.textContent = isUninstall ? this.t('uninstallModalSubtitle') : this.t('modalSubtitle');
 
-    const isDesktopApp = window.macbrewNative && window.macbrewNative.isNative;
+    const nativeBridge = this.getNativeBridge();
+    const isDesktopApp = nativeBridge && nativeBridge.isNative;
 
     // Update Direct Execution Button text and style (ONLY for Desktop App mode)
     const directBtn = document.getElementById('direct-install-btn');
@@ -1065,7 +1072,7 @@ class MacBrewApp {
         const casksStr = selectedApps.map(a => a.brew).join(' ');
         curlTip.innerHTML = `${this.lang === 'es' ? 'O desinstala directamente:' : 'Or uninstall directly:'} <code>brew uninstall --cask ${this.optZap ? '--zap ' : ''}${casksStr}</code>`;
       } else {
-        curlTip.innerHTML = `${this.lang === 'es' ? 'O ejecuta directamente:' : 'Or run directly:'} <code>curl -sSL https://macbrew.app/install.sh | bash</code>`;
+        curlTip.innerHTML = `${this.lang === 'es' ? 'Ejecuta en Terminal:' : 'Run in Terminal:'} <code>chmod +x install.sh &amp;&amp; ./install.sh</code>`;
       }
     }
 
@@ -1146,16 +1153,16 @@ class MacBrewApp {
     const twitterBtn = document.getElementById('share-twitter-btn');
     if (twitterBtn) {
       const text = this.lang === 'es'
-        ? '¡Mira mi selección de aplicaciones para Mac en MacBrew!'
-        : 'Check out my custom Mac app setup generated with MacBrew!';
+        ? '¡Mira mi selección de aplicaciones para Mac en BulkBrew!'
+        : 'Check out my custom Mac app setup generated with BulkBrew!';
       twitterBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`;
     }
 
     const whatsappBtn = document.getElementById('share-whatsapp-btn');
     if (whatsappBtn) {
       const text = this.lang === 'es'
-        ? `Mira mi selección de apps para Mac en MacBrew: ${shareUrl}`
-        : `Check out my custom Mac app setup generated with MacBrew: ${shareUrl}`;
+        ? `Mira mi selección de apps para Mac en BulkBrew: ${shareUrl}`
+        : `Check out my custom Mac app setup generated with BulkBrew: ${shareUrl}`;
       whatsappBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     }
 
@@ -1350,7 +1357,8 @@ class MacBrewApp {
   getFaviconUrlForCask(token) {
     const domainMap = {
       'ghostty': 'ghostty.org',
-      'macbrew': 'macbrew.app',
+      'bulkbrew': 'macbrew-neon.vercel.app',
+      'macbrew': 'macbrew-neon.vercel.app',
       'font-jetbrains-mono': 'jetbrains.com',
       'font-fira-code': 'github.com',
       'font-hack-nerd-font': 'nerdfonts.com',
@@ -1386,5 +1394,5 @@ class MacBrewApp {
 
 // Instantiate App when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-  new MacBrewApp();
+  new BulkBrewApp();
 });
