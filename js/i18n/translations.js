@@ -4,7 +4,7 @@ export const TRANSLATIONS = {
   en: {
     metaTitle: 'BulkBrew — Bulk App Installer for macOS (Open-Source Ninite for Mac)',
     metaDesc: 'Visually select macOS apps & developer tools from 11,000+ Homebrew packages, then generate terminal commands, Brewfiles, or install/uninstall scripts.',
-    brandTag: 'v1.1',
+    brandTag: 'v1.2',
     searchPlaceholder: 'Search apps, editors, utilities (e.g. VS Code, Docker, Slack)...',
     shareBtn: 'Share',
     docsBtn: 'Documentation',
@@ -108,7 +108,7 @@ export const TRANSLATIONS = {
   es: {
     metaTitle: 'BulkBrew — El instalador definitivo de aplicaciones para macOS',
     metaDesc: 'Selecciona tus aplicaciones de Mac favoritas y genera al instante un comando de Terminal, Brewfile o script de instalación con Homebrew.',
-    brandTag: 'v1.1',
+    brandTag: 'v1.2',
     searchPlaceholder: 'Buscar app, editor, utilidad (ej: VS Code, Docker, Slack)...',
     shareBtn: 'Compartir',
     docsBtn: 'Documentación',
