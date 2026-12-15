@@ -24,6 +24,25 @@
   </a>
 </p>
 
+### 📸 Screenshots
+
+<table>
+  <tr>
+    <td><img src="assets/showcase-export.jpg" alt="BulkBrew Multi-Format Exporter (Brewfile, One-Liner, Bash)" width="100%"></td>
+    <td><img src="assets/showcase-uninstall.jpg" alt="BulkBrew Bulk Uninstall Mode with Deep Clean (--zap)" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Multi-Format Export (Brewfile, One-Liner &amp; Bash)</strong></td>
+    <td align="center"><strong>Bulk Uninstall Mode &amp; Deep Clean (<code>--zap</code>)</strong></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="assets/showcase-share.jpg" alt="BulkBrew Share Your Setup for 1-Link Team Onboarding" width="100%"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><strong>1-Link Team Onboarding &amp; Stateless Setup Sharing (<code>?apps=...</code>)</strong></td>
+  </tr>
+</table>
+
 ---
 
 ## ✨ Key Features
