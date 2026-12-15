@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://macbrew-neon.vercel.app/sitemap.xml
+Sitemap: https://bulkbrew-amber.vercel.app/sitemap.xml

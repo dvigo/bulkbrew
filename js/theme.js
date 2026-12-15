@@ -2,7 +2,7 @@
 
 (function () {
   function getPreferredTheme() {
-    const saved = localStorage.getItem('bulkbrew-theme') || localStorage.getItem('macbrew-theme');
+    const saved = localStorage.getItem('bulkbrew-theme');
     if (saved) return saved;
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }

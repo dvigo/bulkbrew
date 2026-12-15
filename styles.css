@@ -2055,7 +2055,7 @@ body.light .navbar {
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 }
 
-/* High-Contrast MacBrew Logo in Light Mode */
+/* High-Contrast BulkBrew Logo in Light Mode */
 body.light .brand-name {
   background: linear-gradient(135deg, #0f172a 40%, #0284c7 100%);
   -webkit-background-clip: text;

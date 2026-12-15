@@ -57,7 +57,7 @@ class BulkBrewApp {
   }
 
   getNativeBridge() {
-    return window.bulkbrewNative || window.macbrewNative || null;
+    return window.bulkbrewNative || null;
   }
 
   initNativeIntegration() {
@@ -126,7 +126,7 @@ class BulkBrewApp {
   }
 
   initTheme() {
-    const savedTheme = localStorage.getItem('bulkbrew-theme') || localStorage.getItem('macbrew-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    const savedTheme = localStorage.getItem('bulkbrew-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     this.setTheme(savedTheme);
 
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
@@ -1357,8 +1357,7 @@ class BulkBrewApp {
   getFaviconUrlForCask(token) {
     const domainMap = {
       'ghostty': 'ghostty.org',
-      'bulkbrew': 'macbrew-neon.vercel.app',
-      'macbrew': 'macbrew-neon.vercel.app',
+      'bulkbrew': 'bulkbrew-amber.vercel.app',
       'font-jetbrains-mono': 'jetbrains.com',
       'font-fira-code': 'github.com',
       'font-hack-nerd-font': 'nerdfonts.com',

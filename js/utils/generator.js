@@ -62,7 +62,7 @@ export function generateUninstallScript(selectedApps, optZap = false) {
     '#!/bin/bash',
     '# =============================================================================',
     '# BulkBrew Bulk Uninstallation Script',
-    '# Generated via BulkBrew (https://macbrew-neon.vercel.app)',
+    '# Generated via BulkBrew (https://bulkbrew-amber.vercel.app)',
     `# Date: ${new Date().toISOString().split('T')[0]}`,
     '# =============================================================================',
     '',
@@ -100,7 +100,7 @@ export function generateUninstallScript(selectedApps, optZap = false) {
  */
 export function generateBrewfile(selectedApps) {
   if (!selectedApps || selectedApps.length === 0) {
-    return '# Brewfile generado con BulkBrew (https://macbrew-neon.vercel.app)\n# Ninguna aplicación seleccionada';
+    return '# Brewfile generado con BulkBrew (https://bulkbrew-amber.vercel.app)\n# Ninguna aplicación seleccionada';
   }
 
   const casks = selectedApps.filter(app => app.type === 'cask');
@@ -108,7 +108,7 @@ export function generateBrewfile(selectedApps) {
 
   const lines = [
     '# =============================================================================',
-    '# Brewfile — Generado con BulkBrew (https://macbrew-neon.vercel.app)',
+    '# Brewfile — Generado con BulkBrew (https://bulkbrew-amber.vercel.app)',
     `# Fecha: ${new Date().toISOString().split('T')[0]}`,
     '# =============================================================================',
     '',
@@ -160,7 +160,7 @@ export function generateInstallScript(selectedApps, options = {}) {
   return `#!/bin/bash
 # =============================================================================
 # BulkBrew — Script de Instalación Automatizada para macOS
-# Generado en: https://macbrew-neon.vercel.app
+# Generado en: https://bulkbrew-amber.vercel.app
 # Aplicaciones a instalar: ${selectedApps.length}
 # =============================================================================
 

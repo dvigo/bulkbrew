@@ -1,25 +1,25 @@
 # 🍺 BulkBrew — Bulk App Installer & Uninstaller for macOS
 
-> **The free, open-source Ninite for macOS.** Visually select Mac apps & developer tools from **11,000+ Homebrew packages**, then generate one-line Terminal commands, official `Brewfile`s, or automated Bash scripts — or run everything in 1 click with the **native macOS desktop app**. *(Formerly MacBrew)*
+> **The free, open-source Ninite for macOS.** Visually select Mac apps & developer tools from **11,000+ Homebrew packages**, then generate one-line Terminal commands, official `Brewfile`s, or automated Bash scripts — or run everything in 1 click with the **native macOS desktop app**.
 
 <p align="center">
-  <a href="https://macbrew-neon.vercel.app"><img src="https://img.shields.io/badge/Live_Web_App-BulkBrew_Web-0EA5E9?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Web App"></a>
-  <a href="https://github.com/dvigo/macbrew/releases/latest"><img src="https://img.shields.io/github/v/release/dvigo/macbrew?style=for-the-badge&color=22C55E&label=Desktop%20App" alt="Latest Release"></a>
+  <a href="https://bulkbrew-amber.vercel.app"><img src="https://img.shields.io/badge/Live_Web_App-BulkBrew_Web-0EA5E9?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Web App"></a>
+  <a href="https://github.com/dvigo/bulkbrew/releases/latest"><img src="https://img.shields.io/github/v/release/dvigo/bulkbrew?style=for-the-badge&color=22C55E&label=Desktop%20App" alt="Latest Release"></a>
   <a href="https://brew.sh"><img src="https://img.shields.io/badge/Homebrew-11%2C000%2B_Packages-FBBF24?style=for-the-badge&logo=homebrew&logoColor=black" alt="Homebrew"></a>
   <a href="https://apple.com"><img src="https://img.shields.io/badge/macOS-Apple_Silicon_%26_Intel-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS"></a>
   <img src="https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge" alt="MIT License">
 </p>
 
 <p align="center">
-  <a href="https://macbrew-neon.vercel.app"><strong>🚀 Launch Web App (EN)</strong></a> &nbsp;·&nbsp;
-  <a href="https://macbrew-neon.vercel.app/es"><strong>🇪🇸 Abrir Web App (ES)</strong></a> &nbsp;·&nbsp;
-  <a href="https://macbrew-neon.vercel.app/ninite-for-mac"><strong>⚡ Ninite for Mac</strong></a> &nbsp;·&nbsp;
-  <a href="https://macbrew-neon.vercel.app/brewfile-generator"><strong>📦 Brewfile Generator</strong></a> &nbsp;·&nbsp;
-  <a href="https://macbrew-neon.vercel.app/new-mac-setup"><strong>💻 New Mac Setup</strong></a>
+  <a href="https://bulkbrew-amber.vercel.app"><strong>🚀 Launch Web App (EN)</strong></a> &nbsp;·&nbsp;
+  <a href="https://bulkbrew-amber.vercel.app/es"><strong>🇪🇸 Abrir Web App (ES)</strong></a> &nbsp;·&nbsp;
+  <a href="https://bulkbrew-amber.vercel.app/ninite-for-mac"><strong>⚡ Ninite for Mac</strong></a> &nbsp;·&nbsp;
+  <a href="https://bulkbrew-amber.vercel.app/brewfile-generator"><strong>📦 Brewfile Generator</strong></a> &nbsp;·&nbsp;
+  <a href="https://bulkbrew-amber.vercel.app/new-mac-setup"><strong>💻 New Mac Setup</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://macbrew-neon.vercel.app">
+  <a href="https://bulkbrew-amber.vercel.app">
     <img src="assets/preview.jpg" alt="BulkBrew App Preview" width="100%">
   </a>
 </p>
@@ -47,19 +47,19 @@
 
 ### Option 1: Install via Homebrew (Recommended)
 ```bash
-brew tap dvigo/macbrew https://github.com/dvigo/macbrew && brew install --cask --force macbrew
+brew tap dvigo/bulkbrew https://github.com/dvigo/bulkbrew && brew install --cask --force bulkbrew
 ```
 
 ### Option 2: Direct `.dmg` Download
-Download the latest release from [GitHub Releases](https://github.com/dvigo/macbrew/releases/latest).
+Download the latest release from [GitHub Releases](https://github.com/dvigo/bulkbrew/releases/latest).
 
-> **macOS Gatekeeper Note:** If you install from the direct `.dmg`, run `xattr -cr /Applications/MacBrew.app` in Terminal or Right-Click → Open on first launch.
+> **macOS Gatekeeper Note:** If you install from the direct `.dmg`, run `xattr -cr /Applications/BulkBrew.app` in Terminal or Right-Click → Open on first launch.
 
 ---
 
 ## 🌐 Use the Web App (No Install Needed)
 
-Open **[https://macbrew-neon.vercel.app](https://macbrew-neon.vercel.app)** directly in any browser:
+Open **[https://bulkbrew-amber.vercel.app](https://bulkbrew-amber.vercel.app)** directly in any browser:
 
 1. **Select Applications**: Pick from curated categories, apply a 1-click preset, or search 11,000+ Homebrew packages.
 2. **Choose Mode**: Use **Install Mode** for a fresh Mac or **Uninstall Mode** to clean up apps.
@@ -76,8 +76,8 @@ Open **[https://macbrew-neon.vercel.app](https://macbrew-neon.vercel.app)** dire
 BulkBrew is built with zero-dependency vanilla HTML, CSS, and ES6 modules — no build step required:
 
 ```bash
-git clone https://github.com/dvigo/macbrew.git
-cd macbrew
+git clone https://github.com/dvigo/bulkbrew.git
+cd bulkbrew
 python3 -m http.server 8080
 ```
 Then visit `http://localhost:8080`.
@@ -90,7 +90,7 @@ Then visit `http://localhost:8080`.
 #!/bin/bash
 # =============================================================================
 # BulkBrew — Automated Installation Script for macOS
-# Generated at: https://macbrew-neon.vercel.app
+# Generated at: https://bulkbrew-amber.vercel.app
 # =============================================================================
 
 # 1. Verify Homebrew Installation
@@ -124,7 +124,7 @@ brew cleanup
 ├── es/                      # Spanish localized pages (index, docs, privacy)
 ├── styles.css               # macOS dark/light glassmorphism stylesheet
 ├── docs.css                 # Documentation & SEO guides stylesheet
-├── Casks/macbrew.rb         # Homebrew Cask formula for Desktop App
+├── Casks/bulkbrew.rb         # Homebrew Cask formula for Desktop App
 ├── .github/workflows/       # GitHub Pages automated deployment workflow
 ├── assets/                  # Preview banner and app icon
 ├── robots.txt               # Search engine crawl rules
