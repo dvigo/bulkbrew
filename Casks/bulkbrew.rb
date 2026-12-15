@@ -1,10 +1,10 @@
 cask "bulkbrew" do
-  version "1.1.0"
-  sha256 :no_check
+  version "1.2.0"
+  sha256 "10ba587f63043faa54f4d0d7f825ee0c0b8e264c1366be3b287eebd19e51a333"
 
   url "https://github.com/dvigo/bulkbrew/releases/download/v#{version}/BulkBrew-#{version}-arm64.dmg"
   name "BulkBrew"
-  desc "The free, open-source macOS bulk app installer & Homebrew GUI package manager"
+  desc "Free, open-source macOS bulk app installer & Homebrew GUI package manager"
   homepage "https://bulkbrew-amber.vercel.app"
 
   livecheck do
