@@ -486,6 +486,20 @@ export const APPS = [
     color: '#F59E0B',
     symbol: '📦'
   },
+  {
+    id: 'klakk',
+    name: 'Klakk',
+    type: 'cask',
+    brew: 'levindong2026/klakk/klakk',
+    category: 'utilities',
+    description: {
+      en: 'Plays keyboard sounds as you type. Three-day trial, then a one-time purchase.',
+      es: 'Reproduce sonidos de teclado al escribir. Tres días de prueba y después un pago único.'
+    },
+    icon: '🎵',
+    color: '#0284C7',
+    symbol: '🎵'
+  },
 
   // --- CLI Tools & Runtimes ---
   {
