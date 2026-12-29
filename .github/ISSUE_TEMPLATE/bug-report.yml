@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a UI issue, broken Homebrew token, or script generation bug.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where did it happen?
+      options:
+        - Web App (Desktop Browser)
+        - Web App (Mobile Browser)
+        - macOS Desktop App
+        - Generated Script / Brewfile
+    validations:
+      required: true
+
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS / Browser Version (optional)
+      placeholder: e.g. macOS 15 Sequoia (Apple Silicon) · Safari / Chrome

@@ -1,0 +1,60 @@
+name: Suggest an App or CLI Tool
+description: Propose a macOS app (Cask) or CLI tool (Formula) to feature in the BulkBrew curated catalog.
+title: "[App Request]: "
+labels: ["enhancement", "catalog"]
+body:
+  - type: input
+    id: app_name
+    attributes:
+      label: App / Tool Name
+      placeholder: e.g. Ghostty, Zed, TablePlus, jq
+    validations:
+      required: true
+
+  - type: input
+    id: brew_token
+    attributes:
+      label: Homebrew Cask or Formula Token
+      description: Exact token used in `brew install --cask <token>` or `brew install <token>`.
+      placeholder: e.g. ghostty
+    validations:
+      required: true
+
+  - type: dropdown
+    id: package_type
+    attributes:
+      label: Package Type
+      options:
+        - Cask (GUI macOS App)
+        - Formula (CLI Tool / Runtime)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Web Browsers
+        - Developer Tools
+        - Communication & Messaging
+        - Productivity & Notes
+        - Design & Multimedia
+        - Utilities & System
+        - CLI Tools & Runtimes
+    validations:
+      required: true
+
+  - type: input
+    id: website
+    attributes:
+      label: Official Website
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Why should this be in the featured catalog?
+      placeholder: Short 1-line description of what it does and why Mac users love it.

@@ -119,11 +119,11 @@ class BulkBrewApp {
 
     if (this.currentMode === 'uninstall') {
       if (content) content.textContent = '🗑️ Launching Homebrew uninstallation directly on your Mac...\n\n';
-      const cmd = generateUninstallOneLiner(selectedApps, this.optZap);
+      const cmd = generateUninstallOneLiner(selectedApps, this.optZap, this.lang);
       nativeBridge.executeBrew(cmd);
     } else {
       if (content) content.textContent = '🚀 Launching Homebrew installation directly on your Mac...\n\n';
-      const cmd = generateInstallScript(selectedApps, this.scriptOptions);
+      const cmd = generateInstallScript(selectedApps, this.scriptOptions, this.lang);
       nativeBridge.executeBrew(cmd);
     }
   }
@@ -847,11 +847,11 @@ class BulkBrewApp {
         const selectedApps = this.getAllApps().filter(app => this.selectedAppIds.has(app.id));
         if (selectedApps.length === 0) return;
         if (this.currentMode === 'uninstall') {
-          this.downloadFile('uninstall.sh', generateUninstallScript(selectedApps, this.optZap));
+          this.downloadFile('uninstall.sh', generateUninstallScript(selectedApps, this.optZap, this.lang));
         } else if (this.activeTab === 'brewfile') {
-          this.downloadFile('Brewfile', generateBrewfile(selectedApps));
+          this.downloadFile('Brewfile', generateBrewfile(selectedApps, this.lang));
         } else {
-          this.downloadFile('install.sh', generateInstallScript(selectedApps, this.scriptOptions));
+          this.downloadFile('install.sh', generateInstallScript(selectedApps, this.scriptOptions, this.lang));
         }
       });
     }
@@ -988,8 +988,8 @@ class BulkBrewApp {
     document.getElementById('quick-copy-cmd').addEventListener('click', () => {
       const selectedApps = this.getAllApps().filter(app => this.selectedAppIds.has(app.id));
       const cmd = this.currentMode === 'uninstall'
-        ? generateUninstallOneLiner(selectedApps, this.optZap)
-        : generateOneLiner(selectedApps);
+        ? generateUninstallOneLiner(selectedApps, this.optZap, this.lang)
+        : generateOneLiner(selectedApps, this.lang);
       this.copyToClipboard(cmd, this.t('toastCopied'));
     });
 
@@ -1055,7 +1055,7 @@ class BulkBrewApp {
     // Download Brewfile
     document.getElementById('download-brewfile-btn').addEventListener('click', () => {
       const selectedApps = this.getAllApps().filter(app => this.selectedAppIds.has(app.id));
-      const content = generateBrewfile(selectedApps);
+      const content = generateBrewfile(selectedApps, this.lang);
       this.downloadFile('Brewfile', content);
     });
 
@@ -1063,10 +1063,10 @@ class BulkBrewApp {
     document.getElementById('download-script-btn').addEventListener('click', () => {
       const selectedApps = this.getAllApps().filter(app => this.selectedAppIds.has(app.id));
       if (this.currentMode === 'uninstall') {
-        const content = generateUninstallScript(selectedApps, this.optZap);
+        const content = generateUninstallScript(selectedApps, this.optZap, this.lang);
         this.downloadFile('uninstall.sh', content);
       } else {
-        const content = generateInstallScript(selectedApps, this.scriptOptions);
+        const content = generateInstallScript(selectedApps, this.scriptOptions, this.lang);
         this.downloadFile('install.sh', content);
       }
     });
@@ -1121,11 +1121,25 @@ class BulkBrewApp {
       });
     }
 
+    const copyShareBadgeModalBtn = document.getElementById('copy-share-badge-modal-btn');
+    if (copyShareBadgeModalBtn) {
+      copyShareBadgeModalBtn.addEventListener('click', () => {
+        const input = document.getElementById('share-badge-input');
+        if (input) {
+          input.select();
+          this.copyToClipboard(
+            input.value,
+            this.lang === 'es' ? '¡Badge Markdown copiado para tu README!' : 'README Markdown badge copied!'
+          );
+        }
+      });
+    }
+
     const shareCopyCmdBtn = document.getElementById('share-copy-cmd-modal-btn');
     if (shareCopyCmdBtn) {
       shareCopyCmdBtn.addEventListener('click', () => {
         const selectedApps = this.getAllApps().filter(app => this.selectedAppIds.has(app.id));
-        const cmd = generateOneLiner(selectedApps);
+        const cmd = generateOneLiner(selectedApps, this.lang);
         this.copyToClipboard(cmd, this.t('toastCopied'));
       });
     }
@@ -1329,14 +1343,14 @@ class BulkBrewApp {
     let codeText = '';
     if (isUninstall) {
       codeText = this.activeTab === 'script'
-        ? generateUninstallScript(selectedApps, this.optZap)
-        : generateUninstallOneLiner(selectedApps, this.optZap);
+        ? generateUninstallScript(selectedApps, this.optZap, this.lang)
+        : generateUninstallOneLiner(selectedApps, this.optZap, this.lang);
     } else if (this.activeTab === 'brewfile') {
-      codeText = generateBrewfile(selectedApps);
+      codeText = generateBrewfile(selectedApps, this.lang);
     } else if (this.activeTab === 'script') {
-      codeText = generateInstallScript(selectedApps, this.scriptOptions);
+      codeText = generateInstallScript(selectedApps, this.scriptOptions, this.lang);
     } else {
-      codeText = generateOneLiner(selectedApps);
+      codeText = generateOneLiner(selectedApps, this.lang);
     }
 
     const codeBox = codeEl ? codeEl.closest('.inspector-code-box') : null;
@@ -1486,15 +1500,15 @@ class BulkBrewApp {
     }
 
     if (isUninstall) {
-      const uninstallCmd = generateUninstallOneLiner(selectedApps, this.optZap);
-      const uninstallScriptContent = generateUninstallScript(selectedApps, this.optZap);
+      const uninstallCmd = generateUninstallOneLiner(selectedApps, this.optZap, this.lang);
+      const uninstallScriptContent = generateUninstallScript(selectedApps, this.optZap, this.lang);
       document.getElementById('code-oneliner').textContent = uninstallCmd;
       document.getElementById('code-brewfile').textContent = uninstallCmd;
       document.getElementById('code-script').textContent = uninstallScriptContent;
     } else {
-      document.getElementById('code-oneliner').textContent = generateOneLiner(selectedApps);
-      document.getElementById('code-brewfile').textContent = generateBrewfile(selectedApps);
-      document.getElementById('code-script').textContent = generateInstallScript(selectedApps, this.scriptOptions);
+      document.getElementById('code-oneliner').textContent = generateOneLiner(selectedApps, this.lang);
+      document.getElementById('code-brewfile').textContent = generateBrewfile(selectedApps, this.lang);
+      document.getElementById('code-script').textContent = generateInstallScript(selectedApps, this.scriptOptions, this.lang);
     }
   }
 
@@ -1538,6 +1552,13 @@ class BulkBrewApp {
 
     const input = document.getElementById('share-url-input');
     if (input) input.value = shareUrl;
+
+    const badgeInput = document.getElementById('share-badge-input');
+    if (badgeInput) {
+      const badgeAlt = this.lang === 'es' ? 'Instalar mi setup de Mac con BulkBrew' : 'Install my Mac setup with BulkBrew';
+      const badgeUrl = 'https://img.shields.io/badge/Setup_my_Mac-BulkBrew-00E599?style=for-the-badge&logo=homebrew&logoColor=black';
+      badgeInput.value = `[![${badgeAlt}](${badgeUrl})](${shareUrl})`;
+    }
 
     const countEl = document.getElementById('share-preview-count');
     if (countEl) {

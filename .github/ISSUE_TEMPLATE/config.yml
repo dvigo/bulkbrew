@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Launch BulkBrew Web App
+    url: https://bulkbrew-amber.vercel.app
+    about: Open the live BulkBrew macOS bulk app installer in your browser.
+  - name: Share Your Mac Stack in Discussions
+    url: https://github.com/dvigo/bulkbrew/discussions
+    about: Share your custom ?apps=... Mac setup or ask questions.

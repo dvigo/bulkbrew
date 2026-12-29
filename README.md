@@ -7,7 +7,7 @@
   <a href="https://github.com/dvigo/bulkbrew/releases/latest"><img src="https://img.shields.io/github/v/release/dvigo/bulkbrew?style=for-the-badge&color=22C55E&label=Desktop%20App" alt="Latest Release"></a>
   <a href="https://brew.sh"><img src="https://img.shields.io/badge/Homebrew-11%2C000%2B_Packages-FBBF24?style=for-the-badge&logo=homebrew&logoColor=black" alt="Homebrew"></a>
   <a href="https://apple.com"><img src="https://img.shields.io/badge/macOS-Apple_Silicon_%26_Intel-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS"></a>
-  <img src="https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge" alt="MIT License">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-00E599?style=for-the-badge" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -49,18 +49,28 @@
 
 ## ✨ Key Features
 
-- ⚡ **Curated App Catalog**: 50+ popular macOS apps & CLI tools organized by category with crisp logos and visual selection cards.
-- 🌐 **Universal Homebrew Search (11,000+ Packages)**: Live integration with Homebrew's official API (`formulae.brew.sh`) to search and add **any** `cask` or `formula` instantly.
-- 🚀 **1-Click Setup Presets**: Ready-made bundles for *Full-Stack Dev*, *DevOps & Cloud*, *Designer / Creative*, *Mac Power User*, and *Minimalist Essential*.
+- ⚡ **3-Pane macOS Workbench & Original App Icons**: Browse by category on the left, pick curated apps with authentic local macOS icons in the center, and manage your live stack & terminal output on the right — zero scrolling fatigue.
+- 🌐 **Universal Homebrew Search (11,000+ Packages)**: Press `⌘K` to search Homebrew's official API (`formulae.brew.sh`) and add **any** `cask` or `formula` instantly.
+- 🚀 **1-Click Starter Stacks**: Ready-made bundles for *Full-Stack Dev*, *DevOps & Cloud*, *Designer / Creative*, *Mac Power User*, and *Minimalist Essential*.
 - 💻 **Native macOS Desktop App**: Execute installations and uninstallations directly with live terminal output — no manual copy-paste required.
 - 🗑️ **Bulk Uninstall Mode (`--zap`)**: Switch from Install Mode to Uninstall Mode to remove multiple apps cleanly, including leftover preferences and caches with `--zap`.
 - 📥 **Detect & Import Installed Apps**: Paste `brew list --cask | pbcopy` to highlight your current Mac setup, share it, or bulk-clean old apps.
-- 📦 **Multi-Format Export Engine**:
+- 📦 **Multi-Format Export Engine (EN & ES)**:
   - **Terminal One-Liner**: Copy and paste straight into macOS Terminal.
   - **Official `Brewfile`**: Standard Homebrew Bundle format (`brew bundle`).
-  - **Standalone Bash Script (`install.sh` / `uninstall.sh`)**: Checks and installs Homebrew automatically if missing, with optional `brew cleanup` and `brew upgrade`.
-- 🔗 **Shareable Setup URLs**: Share team onboarding stacks or your personal Mac setup via URL parameters (e.g. `?apps=visual-studio-code,docker,slack,git,node`).
+  - **Standalone Bash Script (`install.sh` / `uninstall.sh`)**: Checks and installs Homebrew automatically if missing, localized in English or Spanish, with optional `brew cleanup` and `brew upgrade`.
+- 🔗 **Shareable Setup URLs & Dotfiles README Badge**: Share team onboarding stacks via URL (`?apps=...`) or copy a 1-click Markdown badge for your GitHub `dotfiles` README.
 - 🌍 **Bilingual & Privacy-First**: Available in English and Spanish, Light & Dark themes, zero cookies, zero accounts required.
+
+---
+
+## 🏷️ Add a BulkBrew Badge to Your `dotfiles` README
+
+Pick your favorite apps in BulkBrew, click **Share → Copy Badge**, and paste it into your GitHub `dotfiles` repository so anyone (or your future self on a fresh Mac) can install your exact stack in 1 click:
+
+```markdown
+[![Install my Mac setup with BulkBrew](https://img.shields.io/badge/Setup_my_Mac-BulkBrew-00E599?style=for-the-badge&logo=homebrew&logoColor=black)](https://bulkbrew-amber.vercel.app/?apps=visual-studio-code,google-chrome,iterm2,docker,postman,slack,git,node,python)
+```
 
 ---
 
@@ -146,8 +156,15 @@ brew cleanup
 ├── styles.css               # macOS dark/light glassmorphism stylesheet
 ├── docs.css                 # Documentation & SEO guides stylesheet
 ├── Casks/bulkbrew.rb         # Homebrew Cask formula for Desktop App
-├── .github/workflows/       # GitHub Pages automated deployment workflow
-├── assets/                  # Preview banner and app icon
+├── .github/
+│   ├── ISSUE_TEMPLATE/      # App request, Stack request & Bug report forms
+│   └── workflows/           # GitHub Pages automated deployment workflow
+├── assets/
+│   ├── icons/               # 38 authentic local macOS app & CLI icons
+│   ├── preview.jpg          # Main showcase & Open Graph preview
+│   ├── social-preview.png   # 1280x640 GitHub Social Preview banner
+│   └── showcase-*.jpg       # Export, Uninstall (--zap) & Share screenshots
+├── LICENSE                  # MIT License
 ├── robots.txt               # Search engine crawl rules
 ├── sitemap.xml              # Bilingual & SEO pages sitemap
 ├── js/

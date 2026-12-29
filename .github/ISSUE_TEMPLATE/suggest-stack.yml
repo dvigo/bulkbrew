@@ -1,0 +1,31 @@
+name: Suggest a Starter Stack (Preset)
+description: Propose a 1-click starter stack bundle (e.g. Data Science, iOS Dev, Video Editing).
+title: "[Stack Request]: "
+labels: ["enhancement", "preset"]
+body:
+  - type: input
+    id: stack_name
+    attributes:
+      label: Stack Name
+      placeholder: e.g. iOS / Swift Developer, Data Science & AI
+    validations:
+      required: true
+
+  - type: textarea
+    id: packages
+    attributes:
+      label: Homebrew Packages Included
+      description: List the Homebrew cask/formula tokens or share a BulkBrew `?apps=...` link.
+      placeholder: |
+        - visual-studio-code
+        - docker
+        - raycast
+        - python
+    validations:
+      required: true
+
+  - type: textarea
+    id: audience
+    attributes:
+      label: Target Audience
+      placeholder: Who is this stack designed for?
