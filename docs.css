@@ -1,23 +1,24 @@
 /* ==========================================================================
-   BulkBrew — Documentation Stylesheet
+   BulkBrew — Clean macOS Workbench Documentation Stylesheet
    ========================================================================== */
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  flex-wrap: wrap;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.9rem;
-  border-radius: var(--radius-md);
+  gap: 0.42rem;
+  padding: 0.46rem 0.85rem;
+  border-radius: var(--radius-sm);
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-size: 0.84rem;
+  font-weight: 600;
   transition: var(--transition-fast);
 }
 
@@ -28,54 +29,49 @@
 
 .nav-link.active {
   color: var(--accent-cyan);
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: var(--accent-primary-soft);
 }
 
-/* Documentation Layout */
 .docs-layout {
   display: grid;
   grid-template-columns: 240px 1fr;
-  gap: 3rem;
+  gap: 2.75rem;
   padding-top: 2.5rem;
   padding-bottom: 6rem;
   align-items: start;
 }
 
-/* Sidebar Navigation */
 .docs-sidebar {
   position: sticky;
   top: 5rem;
-  background: var(--bg-card);
-  backdrop-filter: var(--glass-backdrop);
-  -webkit-backdrop-filter: var(--glass-backdrop);
+  background: var(--bg-panel);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 1.25rem 1rem;
+  padding: 1.15rem 0.9rem;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.25rem;
 }
 
 .sidebar-title {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: var(--text-subtle);
-  margin-bottom: 0.5rem;
-  padding-left: 0.5rem;
+  margin-bottom: 0.45rem;
+  padding-left: 0.6rem;
 }
 
 .sidebar-link {
   display: block;
-  padding: 0.5rem 0.75rem;
+  padding: 0.48rem 0.72rem;
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 500;
   border-radius: var(--radius-sm);
   transition: var(--transition-fast);
@@ -83,332 +79,129 @@
 
 .sidebar-link:hover {
   color: var(--text-main);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .sidebar-link.active {
   color: var(--accent-cyan);
-  background: rgba(56, 189, 248, 0.12);
+  background: var(--accent-primary-soft);
   font-weight: 600;
 }
 
-/* Docs Content */
 .docs-content {
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
+  gap: 3rem;
   max-width: 860px;
 }
 
-.docs-section {
-  scroll-margin-top: 6rem;
-}
+.docs-section { scroll-margin-top: 5.5rem; }
 
 .docs-section h1 {
-  font-size: 2.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.6vw, 2.55rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   margin-bottom: 0.75rem;
 }
 
 .docs-section h1 span {
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+  background: linear-gradient(120deg, #00e599 0%, #38e8ff 55%, #ffb224 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .docs-section h2 {
-  font-size: 1.6rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
   font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--border-color);
 }
 
 .docs-section p {
   color: var(--text-muted);
-  font-size: 1rem;
-  line-height: 1.7;
-  margin-bottom: 1rem;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  margin-bottom: 0.95rem;
 }
 
 .docs-section p.lead {
-  font-size: 1.15rem;
-  color: #cbd5e1;
+  font-size: 1.08rem;
+  color: var(--text-secondary);
 }
 
-/* Info Cards */
+.docs-section code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--accent-primary-soft);
+  color: var(--accent-cyan);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+}
+
 .info-card {
   display: flex;
   gap: 1rem;
-  padding: 1.25rem;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 1.15rem 1.3rem;
+  background: var(--accent-primary-soft);
+  border: 1px solid rgba(59, 130, 246, 0.25);
   border-radius: var(--radius-md);
-  margin-top: 1.25rem;
+  margin-top: 1.1rem;
 }
 
-.info-card-icon {
-  font-size: 1.5rem;
-}
+.info-card-icon { font-size: 1.4rem; }
+.info-card strong { color: var(--accent-cyan); display: block; margin-bottom: 0.2rem; }
+.info-card p { margin-bottom: 0; font-size: 0.9rem; }
 
-.info-card strong {
-  color: var(--accent-cyan);
-  display: block;
-  margin-bottom: 0.25rem;
-  font-size: 1.05rem;
-}
-
-.info-card p {
-  margin-bottom: 0;
-  font-size: 0.92rem;
-}
-
-/* Concepts Grid */
 .concepts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.25rem;
-  margin-top: 1.5rem;
-}
-
-.concept-box {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.concept-box .badge {
-  align-self: flex-start;
-}
-
-.concept-box h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.concept-box code {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  background: #06080e;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-sm);
-  color: var(--accent-cyan);
-  border: 1px solid var(--border-color);
-}
-
-/* Steps List */
-.steps-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-
-.step-item {
-  display: flex;
-  gap: 1.25rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  padding: 1.25rem;
-  border-radius: var(--radius-md);
-}
-
-.step-number {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-full);
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-  color: #0a0d14;
-  font-weight: 800;
-  font-size: 1.1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.step-body h3 {
-  font-size: 1.08rem;
-  font-weight: 700;
-  margin-bottom: 0.35rem;
-}
-
-.step-body p {
-  margin-bottom: 0;
-  font-size: 0.92rem;
-}
-
-/* Formats Cards */
-.format-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
-  margin-bottom: 1.25rem;
-}
-
-.format-card h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-
-}
-
-.format-card .sub-text {
-  font-size: 0.85rem;
-  margin-top: 0.75rem;
-  margin-bottom: 0.35rem;
-}
-
-/* Docs Table */
-.docs-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 1.25rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.docs-table th, .docs-table td {
-  padding: 0.85rem 1rem;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
-  font-size: 0.88rem;
-}
-
-.docs-table th {
-  background: rgba(255, 255, 255, 0.04);
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.docs-table td code {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  background: rgba(255, 255, 255, 0.06);
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  color: var(--accent-cyan);
-}
-
-/* FAQ Accordions */
-.faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
   margin-top: 1.25rem;
 }
 
+.concept-box,
+.step-item,
+.format-card,
+.docs-table,
 .faq-item {
-  background: var(--bg-card);
+  background: var(--bg-panel);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 1rem 1.25rem;
 }
 
-.faq-item summary {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-main);
-  cursor: pointer;
-  outline: none;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+.concept-box { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.concept-box .badge { align-self: flex-start; font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: var(--radius-full); }
+.concept-box code { background: var(--bg-code); padding: 0.5rem 0.75rem; border-radius: var(--radius-xs); color: #60a5fa; }
 
-.faq-item summary::after {
-  content: '+';
-  font-size: 1.2rem;
-  color: var(--accent-cyan);
-  transition: transform 0.2s ease;
+.steps-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.25rem; }
+.step-item { display: flex; gap: 1.1rem; padding: 1.2rem; }
+.step-number {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--accent-primary); color: var(--accent-primary-text);
+  font-family: var(--font-mono); font-weight: 800;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
+.step-body h3 { font-family: var(--font-display); font-size: 1.04rem; margin-bottom: 0.3rem; }
+.step-body p { margin-bottom: 0; font-size: 0.9rem; }
 
-.faq-item[open] summary::after {
-  content: '−';
-}
+.format-card { padding: 1.25rem; margin-bottom: 1.1rem; }
+.format-card h3 { font-family: var(--font-display); font-size: 1.06rem; margin-bottom: 0.45rem; }
 
-.faq-item p {
-  margin-top: 0.75rem;
-  margin-bottom: 0;
-  font-size: 0.92rem;
-}
+.docs-table { width: 100%; border-collapse: collapse; margin-top: 1.2rem; overflow: hidden; }
+.docs-table th, .docs-table td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--border-color); font-size: 0.87rem; }
+.docs-table th { background: var(--bg-input); font-weight: 700; color: var(--text-main); }
 
-/* Responsive Adaptation */
+.faq-list { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.2rem; }
+.faq-item { padding: 1rem 1.25rem; }
+.faq-item summary { font-family: var(--font-display); font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.faq-item summary::after { content: '+'; color: var(--accent-cyan); font-size: 1.2rem; }
+.faq-item[open] summary::after { content: '−'; }
+.faq-item p { margin-top: 0.7rem; margin-bottom: 0; font-size: 0.9rem; }
+
 @media (max-width: 900px) {
-  .docs-layout {
-    grid-template-columns: 1fr;
-  }
-  .docs-sidebar {
-    position: static;
-  }
-}
-
-/* Light Mode Support for Documentation & SEO Guide Pages */
-body.light .docs-sidebar,
-body.light .concept-box,
-body.light .step-item,
-body.light .format-card,
-body.light .docs-table,
-body.light .faq-item {
-  background: #ffffff;
-  border-color: #e2e8f0;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-}
-
-body.light .docs-section h1,
-body.light .docs-section h2,
-body.light .concept-box h3,
-body.light .step-body h3,
-body.light .format-card h3,
-body.light .docs-table th,
-body.light .faq-item summary {
-  color: #0f172a;
-}
-
-body.light .docs-section p,
-body.light .docs-section p.lead,
-body.light .docs-table td,
-body.light .sidebar-link,
-body.light .nav-link {
-  color: #475569;
-}
-
-body.light .nav-link:hover,
-body.light .sidebar-link:hover {
-  color: #0f172a;
-  background: rgba(15, 23, 42, 0.05);
-}
-
-body.light .nav-link.active,
-body.light .sidebar-link.active {
-  color: #0284c7;
-  background: rgba(2, 132, 199, 0.1);
-}
-
-body.light .docs-table th {
-  background: #f8fafc;
-}
-
-body.light .docs-table td code {
-  background: rgba(2, 132, 199, 0.1);
-  color: #0284c7;
-}
-
-body.light .info-card {
-  background: rgba(2, 132, 199, 0.07);
-  border-color: rgba(2, 132, 199, 0.25);
-}
-
-body.light .info-card strong {
-  color: #0284c7;
+  .docs-layout { grid-template-columns: 1fr; }
+  .docs-sidebar { position: static; }
 }

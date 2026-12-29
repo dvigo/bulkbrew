@@ -17,6 +17,9 @@ class BulkBrewApp {
     this.customApps = new Map();
     this.searchQuery = '';
     this.activePresetIds = new Set();
+    this.activeCategoryId = 'all';
+    this.typeFilter = 'all'; // 'all' | 'cask' | 'formula' | 'selected'
+    this.lastVisibleApps = [];
     this.activeTab = 'oneliner';
     this.currentMode = 'install'; // 'install' | 'uninstall'
     this.optZap = false;
@@ -258,11 +261,15 @@ class BulkBrewApp {
     this.presetsContainerEl.innerHTML = PRESETS.map(preset => {
       const pName = typeof preset.name === 'object' ? (preset.name[this.lang] || preset.name.en) : preset.name;
       const pDesc = typeof preset.description === 'object' ? (preset.description[this.lang] || preset.description.en) : preset.description;
-      const isActive = this.activePresetIds.has(preset.id) || (preset.appIds.length > 0 && preset.appIds.every(id => this.selectedAppIds.has(id)));
+      const isActive = preset.appIds.length > 0 && preset.appIds.every(id => this.selectedAppIds.has(id));
+      if (!isActive) {
+        this.activePresetIds.delete(preset.id);
+      }
 
       return `
         <button class="preset-pill ${isActive ? 'active' : ''}" data-preset-id="${preset.id}" title="${pDesc}">
-          ${pName}
+          <span>${pName}</span>
+          <span class="preset-count">${preset.appIds.length}</span>
         </button>
       `;
     }).join('');
@@ -312,15 +319,79 @@ class BulkBrewApp {
   }
 
   /**
-   * Render Main Catalog grouped by categories + Compact Instant Search
+   * Render Left Category Sidebar Navigation with Live Selection Counts
+   */
+  renderCategorySidebar(modeApps, categoriesToRender) {
+    const navEl = document.getElementById('category-sidebar-nav');
+    if (!navEl) return;
+
+    const totalCount = modeApps.length;
+    const totalSelected = modeApps.filter(app => this.selectedAppIds.has(app.id)).length;
+    const allLabel = this.lang === 'es' ? 'Todas las Apps' : 'All Apps';
+
+    let html = `
+      <button class="sidebar-cat-btn ${this.activeCategoryId === 'all' ? 'active' : ''}" data-sidebar-cat="all">
+        <span class="sidebar-cat-left">
+          <span class="sidebar-cat-icon">✨</span>
+          <span class="sidebar-cat-name">${allLabel}</span>
+        </span>
+        <span class="sidebar-cat-badges">
+          ${totalSelected > 0 ? `<span class="sidebar-cat-selected">${totalSelected}</span>` : ''}
+          <span class="sidebar-cat-total">${totalCount}</span>
+        </span>
+      </button>
+    `;
+
+    categoriesToRender.forEach(cat => {
+      const catApps = modeApps.filter(app => app.category === cat.id);
+      if (catApps.length === 0) return;
+      const selCount = catApps.filter(app => this.selectedAppIds.has(app.id)).length;
+      html += `
+        <button class="sidebar-cat-btn ${this.activeCategoryId === cat.id ? 'active' : ''}" data-sidebar-cat="${cat.id}">
+          <span class="sidebar-cat-left">
+            <span class="sidebar-cat-icon">${cat.icon}</span>
+            <span class="sidebar-cat-name">${cat.localizedName}</span>
+          </span>
+          <span class="sidebar-cat-badges">
+            ${selCount > 0 ? `<span class="sidebar-cat-selected">${selCount}</span>` : ''}
+            <span class="sidebar-cat-total">${catApps.length}</span>
+          </span>
+        </button>
+      `;
+    });
+
+    navEl.innerHTML = html;
+  }
+
+  /**
+   * Render Main Catalog grouped by categories + Left Sidebar & Toolbar Filtering
    */
   renderCatalog() {
     const query = this.searchQuery.toLowerCase().trim();
     let allApps = this.getAllApps();
 
+    const categoriesToRender = CATEGORIES.map(cat => ({
+      ...cat,
+      localizedName: typeof cat.name === 'object' ? (cat.name[this.lang] || cat.name.en) : cat.name
+    }));
+
+    categoriesToRender.push({
+      id: 'installed',
+      localizedName: this.lang === 'es' ? 'Otras Instaladas' : 'Other Installed',
+      icon: '📦'
+    });
+
+    if (this.customApps.size > 0) {
+      const customCatName = this.t('categories.custom');
+      categoriesToRender.unshift({ id: 'custom', localizedName: customCatName, icon: '⭐' });
+    }
+
     if (this.currentMode === 'uninstall') {
       allApps = allApps.filter(app => this.installedCaskIds.has(app.id));
+      this.renderCategorySidebar(allApps, categoriesToRender);
       if (allApps.length === 0) {
+        this.lastVisibleApps = [];
+        this.updateToolbarMeta(this.lang === 'es' ? 'Modo Desinstalación' : 'Uninstall Mode', 0, false);
         this.catalogEl.innerHTML = `
           <div class="empty-installed-state">
             <div class="empty-state-icon">📥</div>
@@ -344,34 +415,39 @@ class BulkBrewApp {
         }
         return;
       }
+    } else {
+      this.renderCategorySidebar(allApps, categoriesToRender);
     }
 
-    // Filter apps by search
+    // Filter apps by search, active category (unless actively searching), and type filter
     const filteredApps = allApps.filter(app => {
-      if (!query) return true;
-      const desc = typeof app.description === 'object' ? (app.description[this.lang] || app.description.en) : app.description;
-      return (
-        app.name.toLowerCase().includes(query) ||
-        app.brew.toLowerCase().includes(query) ||
-        desc.toLowerCase().includes(query)
-      );
+      if (query) {
+        const desc = typeof app.description === 'object' ? (app.description[this.lang] || app.description.en) : app.description;
+        const matchesSearch =
+          app.name.toLowerCase().includes(query) ||
+          app.brew.toLowerCase().includes(query) ||
+          desc.toLowerCase().includes(query);
+        if (!matchesSearch) return false;
+      } else if (this.activeCategoryId !== 'all' && app.category !== this.activeCategoryId) {
+        return false;
+      }
+
+      if (this.typeFilter === 'cask' && app.type !== 'cask') return false;
+      if (this.typeFilter === 'formula' && app.type !== 'formula') return false;
+      if (this.typeFilter === 'selected' && !this.selectedAppIds.has(app.id)) return false;
+
+      return true;
     });
 
-    const categoriesToRender = CATEGORIES.map(cat => ({
-      ...cat,
-      localizedName: typeof cat.name === 'object' ? (cat.name[this.lang] || cat.name.en) : cat.name
-    }));
+    this.lastVisibleApps = filteredApps;
 
-    categoriesToRender.push({
-      id: 'installed',
-      localizedName: this.lang === 'es' ? 'Otras Aplicaciones Instaladas' : 'Other Installed Packages',
-      icon: '📦'
-    });
-
-    if (this.customApps.size > 0) {
-      const customCatName = this.t('categories.custom');
-      categoriesToRender.unshift({ id: 'custom', localizedName: customCatName, icon: '⭐' });
-    }
+    // Update Toolbar Header
+    const activeCatObj = categoriesToRender.find(c => c.id === this.activeCategoryId);
+    const toolbarTitle = query
+      ? (this.lang === 'es' ? `Resultados para "${this.searchQuery.trim()}"` : `Results for "${this.searchQuery.trim()}"`)
+      : (activeCatObj ? activeCatObj.localizedName : (this.lang === 'es' ? 'Todas las Apps' : 'All Apps'));
+    const allVisibleSelected = filteredApps.length > 0 && filteredApps.every(app => this.selectedAppIds.has(app.id));
+    this.updateToolbarMeta(toolbarTitle, filteredApps.length, allVisibleSelected);
 
     // Build Universal Homebrew Search / Custom Add card HTML
     const universalCardHtml = `
@@ -392,14 +468,14 @@ class BulkBrewApp {
                 ${this.brewApiResults.map(res => `
                   <div class="app-card api-result-card" data-api-brew="${res.brew}" data-api-type="${res.type}" data-api-desc="${res.desc}">
                     <div class="app-icon-wrapper">
-                      <div class="app-icon-fallback" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">
+                      <div class="app-icon-fallback" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa;">
                         ${res.type === 'cask' ? '🖥️' : '⚙️'}
                       </div>
                     </div>
                     <div class="app-info">
                       <div class="app-name-row">
                         <h3 class="app-name">${res.brew}</h3>
-                        <span class="app-type-badge ${res.type === 'cask' ? 'type-cask' : 'type-formula'}">${res.type}</span>
+                        <span class="app-type-badge ${res.type === 'cask' ? 'type-cask' : 'type-formula'}">${res.type === 'cask' ? 'App' : 'CLI'}</span>
                       </div>
                       <p class="app-desc">${res.desc}</p>
                     </div>
@@ -429,40 +505,59 @@ class BulkBrewApp {
 
     // CASE 1: Searching and NO matches found in curated list -> Show Universal Search FIRST at top!
     if (query && filteredApps.length === 0) {
+      this.catalogEl.innerHTML = universalCardHtml;
+      return;
+    }
+
+    // Empty filter state (e.g., "Selected" filter when nothing is selected)
+    if (!query && filteredApps.length === 0) {
       this.catalogEl.innerHTML = `
-        <div class="search-top-banner">
-          <h2>🔍 "${query}"</h2>
+        <div class="empty-installed-state">
+          <div class="empty-state-icon">🔍</div>
+          <h3>${this.lang === 'es' ? 'No hay apps en esta vista' : 'No apps in this filter'}</h3>
+          <p>${this.lang === 'es' ? 'Cambia el filtro superior o selecciona otra categoría a la izquierda.' : 'Switch the filter above or choose another category on the left.'}</p>
         </div>
-        ${universalCardHtml}
       `;
       return;
     }
 
-    // CASE 2: Normal catalog rendering or search matches
-    let catalogHtml = categoriesToRender.map(category => {
-      const categoryApps = filteredApps.filter(app => app.category === category.id);
-      if (categoryApps.length === 0) return '';
-
-      const allCategorySelected = categoryApps.every(app => this.selectedAppIds.has(app.id));
-
-      return `
-        <section class="category-group" id="cat-${category.id}">
-          <div class="category-header">
-            <h2 class="category-title">
-              <span class="category-icon">${category.icon}</span>
-              <span>${category.localizedName}</span>
-            </h2>
-            <button class="select-all-btn" data-category-id="${category.id}">
-              ${allCategorySelected ? this.t('deselectAll') : this.t('selectAll')}
-            </button>
-          </div>
-
+    // CASE 2: Single category view -> crisp flat grid (no redundant category header!)
+    let catalogHtml = '';
+    if (!query && this.activeCategoryId !== 'all') {
+      catalogHtml = `
+        <section class="category-group" id="cat-${this.activeCategoryId}">
           <div class="apps-grid">
-            ${categoryApps.map(app => this.renderAppCard(app)).join('')}
+            ${filteredApps.map(app => this.renderAppCard(app)).join('')}
           </div>
         </section>
       `;
-    }).join('');
+    } else {
+      // Grouped "All Apps" or search matches view
+      catalogHtml = categoriesToRender.map(category => {
+        const categoryApps = filteredApps.filter(app => app.category === category.id);
+        if (categoryApps.length === 0) return '';
+
+        const allCategorySelected = categoryApps.every(app => this.selectedAppIds.has(app.id));
+
+        return `
+          <section class="category-group" id="cat-${category.id}">
+            <div class="category-header">
+              <h2 class="category-title">
+                <span class="category-icon">${category.icon}</span>
+                <span>${category.localizedName}</span>
+              </h2>
+              <button class="select-all-btn" data-category-id="${category.id}">
+                ${allCategorySelected ? this.t('deselectAll') : this.t('selectAll')}
+              </button>
+            </div>
+
+            <div class="apps-grid">
+              ${categoryApps.map(app => this.renderAppCard(app)).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
 
     // Bottom Search Callout Card when browsing full catalog (hidden in Uninstall Mode)
     const bottomCalloutHtml = this.currentMode === 'uninstall' ? '' : `
@@ -498,16 +593,38 @@ class BulkBrewApp {
   }
 
   /**
-   * Render individual App Card HTML with official logos
+   * Update Center Catalog Toolbar title, count & select-all label
+   */
+  updateToolbarMeta(title, count, allSelected) {
+    const titleEl = document.getElementById('active-category-title');
+    const countEl = document.getElementById('active-category-count');
+    const selectAllEl = document.getElementById('toolbar-select-all');
+    if (titleEl) titleEl.textContent = title;
+    const inspectorCard = document.querySelector('.inspector-card');
+    const termLabelEl = document.getElementById('inspector-term-label');
+    if (inspectorCard) inspectorCard.classList.toggle('has-selection', count > 0);
+    if (countEl) countEl.textContent = count;
+    if (selectAllEl) {
+      selectAllEl.style.display = count > 0 ? 'inline-flex' : 'none';
+      selectAllEl.textContent = allSelected
+        ? (this.lang === 'es' ? 'Desmarcar todo' : 'Deselect all')
+        : (this.lang === 'es' ? 'Marcar todo' : 'Select all');
+    }
+  }
+
+  /**
+   * Render individual App Card HTML with official logos & intuitive + / ✓ pill
    */
   renderAppCard(app) {
     const isSelected = this.selectedAppIds.has(app.id);
-    const color = app.color || '#38bdf8';
+    const color = app.color || '#3b82f6';
     const symbol = app.symbol || app.name.charAt(0);
     const descText = typeof app.description === 'object' ? (app.description[this.lang] || app.description.en) : app.description;
+    const typeLabel = app.type === 'cask' ? 'App' : 'CLI';
 
     let iconContent = '';
-    if (app.icon && app.icon.startsWith('http')) {
+    const isImageIcon = typeof app.icon === 'string' && /^(https?:|file:|\/|\.\.?\/|assets\/)/.test(app.icon);
+    if (isImageIcon) {
       iconContent = `
         <img src="${app.icon}" alt="${app.name}" class="app-icon" loading="lazy" 
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -526,22 +643,21 @@ class BulkBrewApp {
     }
 
     return `
-      <div class="app-card ${isSelected ? 'selected' : ''}" data-app-id="${app.id}" style="--app-brand-color: ${color};">
+      <div class="app-card ${isSelected ? 'selected' : ''}" data-app-id="${app.id}" style="--app-brand-color: ${color};" title="brew ${app.type === 'cask' ? 'install --cask' : 'install'} ${app.brew}">
         <div class="app-icon-wrapper">
           ${iconContent}
         </div>
         <div class="app-info">
           <div class="app-name-row">
             <h3 class="app-name">${app.name}</h3>
-            <span class="app-type-badge ${app.type === 'cask' ? 'type-cask' : 'type-formula'}">${app.type}</span>
+            <span class="app-type-badge ${app.type === 'cask' ? 'type-cask' : 'type-formula'}">${typeLabel}</span>
             ${this.installedCaskIds.has(app.id) ? `<span class="badge-installed">${this.t('badgeInstalled')}</span>` : ''}
           </div>
           <p class="app-desc">${descText}</p>
         </div>
-        <div class="checkbox-custom" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
+        <div class="card-action-pill" aria-hidden="true">
+          <svg class="icon-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
       </div>
     `;
@@ -555,6 +671,9 @@ class BulkBrewApp {
     this.searchInputEl.addEventListener('input', (e) => {
       this.searchQuery = e.target.value;
       this.clearSearchEl.classList.toggle('hidden', !this.searchQuery);
+      if (this.searchInputEl.parentElement) {
+        this.searchInputEl.parentElement.classList.toggle('has-query', Boolean(this.searchQuery));
+      }
       this.renderCatalog();
 
       clearTimeout(this.searchDebounceTimer);
@@ -572,8 +691,179 @@ class BulkBrewApp {
       this.searchQuery = '';
       this.brewApiResults = [];
       this.clearSearchEl.classList.add('hidden');
+      if (this.searchInputEl.parentElement) {
+        this.searchInputEl.parentElement.classList.remove('has-query');
+      }
       this.renderCatalog();
     });
+
+    // Global ⌘K / Ctrl+K shortcut to focus search
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        this.searchInputEl.focus();
+        this.searchInputEl.select();
+      }
+    });
+
+    // Interactive cursor spotlight effect on app cards
+    this.catalogEl.addEventListener('mousemove', (e) => {
+      const card = e.target.closest('.app-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+
+    // Left Sidebar Category Switching
+    const sidebarNav = document.getElementById('category-sidebar-nav');
+    if (sidebarNav) {
+      sidebarNav.addEventListener('click', (e) => {
+        const btn = e.target.closest('.sidebar-cat-btn');
+        if (!btn) return;
+        this.activeCategoryId = btn.dataset.sidebarCat;
+        if (this.searchQuery) {
+          this.searchInputEl.value = '';
+          this.searchQuery = '';
+          this.clearSearchEl.classList.add('hidden');
+          if (this.searchInputEl.parentElement) {
+            this.searchInputEl.parentElement.classList.remove('has-query');
+          }
+        }
+        this.renderCatalog();
+      });
+    }
+
+    // Center Toolbar Type Filters
+    const typeFilterGroup = document.getElementById('type-filter-group');
+    if (typeFilterGroup) {
+      typeFilterGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.type-filter-btn');
+        if (!btn) return;
+        this.typeFilter = btn.dataset.filter;
+        typeFilterGroup.querySelectorAll('.type-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        this.renderCatalog();
+      });
+    }
+
+    // Center Toolbar Select All in View
+    const toolbarSelectAll = document.getElementById('toolbar-select-all');
+    if (toolbarSelectAll) {
+      toolbarSelectAll.addEventListener('click', () => {
+        if (this.lastVisibleApps.length === 0) return;
+        const allSelected = this.lastVisibleApps.every(app => this.selectedAppIds.has(app.id));
+        if (allSelected) {
+          this.lastVisibleApps.forEach(app => this.selectedAppIds.delete(app.id));
+        } else {
+          this.lastVisibleApps.forEach(app => this.selectedAppIds.add(app.id));
+        }
+        this.renderPresets();
+        this.renderCatalog();
+        this.updateUIState();
+      });
+    }
+
+    // Right Inspector: Quick-Start Starter Pack Buttons
+    document.querySelectorAll('.quick-start-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const presetId = btn.dataset.quickPreset;
+        const preset = PRESETS.find(p => p.id === presetId);
+        if (!preset) return;
+        this.activePresetIds.add(preset.id);
+        preset.appIds.forEach(id => this.selectedAppIds.add(id));
+        this.renderPresets();
+        this.renderCatalog();
+        this.updateUIState();
+      });
+    });
+
+    // Right Inspector: Remove individual chip
+    const inspectorList = document.getElementById('inspector-selected-list');
+    if (inspectorList) {
+      inspectorList.addEventListener('click', (e) => {
+        const rmBtn = e.target.closest('.inspector-chip-remove');
+        if (!rmBtn) return;
+        const appId = rmBtn.dataset.removeAppId;
+        this.selectedAppIds.delete(appId);
+        this.renderPresets();
+        this.renderCatalog();
+        this.updateUIState();
+      });
+    }
+
+    // Right Inspector: Clear & Share Buttons
+    const inspectorClearBtn = document.getElementById('inspector-clear-btn');
+    if (inspectorClearBtn) {
+      inspectorClearBtn.addEventListener('click', () => {
+        this.selectedAppIds.clear();
+        this.activePresetIds.clear();
+        this.renderPresets();
+        this.renderCatalog();
+        this.updateUIState();
+        this.showToast(this.lang === 'es' ? 'Selección limpiada' : 'Selection cleared');
+      });
+    }
+
+    const inspectorShareBtn = document.getElementById('inspector-share-btn');
+    if (inspectorShareBtn) {
+      inspectorShareBtn.addEventListener('click', () => this.openShareModal());
+    }
+
+    // Right Inspector: Inline Format Tabs
+    const inspectorTabs = document.getElementById('inspector-format-tabs');
+    if (inspectorTabs) {
+      inspectorTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.inspector-tab-btn');
+        if (!btn) return;
+        this.activeTab = btn.dataset.format;
+        this.updateInspector();
+      });
+    }
+
+    // Right Inspector: Uninstall --zap sync
+    const inspectorZapChk = document.getElementById('inspector-zap-checkbox');
+    if (inspectorZapChk) {
+      inspectorZapChk.addEventListener('change', (e) => {
+        this.optZap = e.target.checked;
+        const modalZap = document.getElementById('opt-zap');
+        if (modalZap) modalZap.checked = this.optZap;
+        this.updateInspector();
+        this.updateModalContent();
+      });
+    }
+
+    // Right Inspector: Primary Copy, Download & Full Options buttons
+    const inspectorCopyBtn = document.getElementById('inspector-copy-btn');
+    if (inspectorCopyBtn) {
+      inspectorCopyBtn.addEventListener('click', () => {
+        const codeEl = document.getElementById('inspector-code-preview');
+        if (codeEl) this.copyToClipboard(codeEl.textContent, this.t('toastCopied'));
+      });
+    }
+
+    const inspectorDownloadBtn = document.getElementById('inspector-download-btn');
+    if (inspectorDownloadBtn) {
+      inspectorDownloadBtn.addEventListener('click', () => {
+        const selectedApps = this.getAllApps().filter(app => this.selectedAppIds.has(app.id));
+        if (selectedApps.length === 0) return;
+        if (this.currentMode === 'uninstall') {
+          this.downloadFile('uninstall.sh', generateUninstallScript(selectedApps, this.optZap));
+        } else if (this.activeTab === 'brewfile') {
+          this.downloadFile('Brewfile', generateBrewfile(selectedApps));
+        } else {
+          this.downloadFile('install.sh', generateInstallScript(selectedApps, this.scriptOptions));
+        }
+      });
+    }
+
+    const inspectorOptionsBtn = document.getElementById('inspector-options-btn');
+    if (inspectorOptionsBtn) {
+      inspectorOptionsBtn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === this.activeTab));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === `tab-${this.activeTab}`));
+        this.openModal();
+      });
+    }
 
     // Catalog delegation
     this.catalogEl.addEventListener('click', (e) => {
@@ -756,6 +1046,7 @@ class BulkBrewApp {
           } else {
             this.scriptOptions[key === 'autobrew' ? 'autoBrew' : key === 'noquarantine' ? 'noQuarantine' : key] = e.target.checked;
           }
+          this.updateInspector();
           this.updateModalContent();
         });
       }
@@ -971,7 +1262,121 @@ class BulkBrewApp {
   }
 
   /**
-   * Update Floating Bar and sync state
+   * Update Right Sticky Stack & Live Output Inspector
+   */
+  updateInspector() {
+    const selectedApps = this.getAllApps().filter(app => this.selectedAppIds.has(app.id));
+    const count = selectedApps.length;
+    const isUninstall = this.currentMode === 'uninstall';
+
+    const countEl = document.getElementById('inspector-count');
+    const titleEl = document.getElementById('inspector-title');
+    const clearBtn = document.getElementById('inspector-clear-btn');
+    const emptyEl = document.getElementById('inspector-empty');
+    const activeEl = document.getElementById('inspector-active');
+    const listEl = document.getElementById('inspector-selected-list');
+    const zapRow = document.getElementById('inspector-zap-row');
+    const zapChk = document.getElementById('inspector-zap-checkbox');
+    const codeEl = document.getElementById('inspector-code-preview');
+    const copyBtnSpan = document.querySelector('#inspector-copy-btn span');
+    const downloadBtnSpan = document.querySelector('#inspector-download-btn span');
+
+    const inspectorCard = document.querySelector('.inspector-card');
+    const termLabelEl = document.getElementById('inspector-term-label');
+    if (inspectorCard) inspectorCard.classList.toggle('has-selection', count > 0);
+    if (countEl) countEl.textContent = count;
+    if (titleEl) {
+      titleEl.textContent = isUninstall
+        ? (this.lang === 'es' ? 'Apps a Desinstalar' : 'Apps to Uninstall')
+        : (this.lang === 'es' ? 'Tu Stack de Mac' : 'Your Mac Stack');
+    }
+    if (clearBtn) clearBtn.classList.toggle('hidden', count === 0);
+    if (emptyEl) emptyEl.classList.toggle('hidden', count > 0);
+    if (activeEl) activeEl.classList.toggle('hidden', count === 0);
+
+    if (count === 0) return;
+
+    if (listEl) {
+      listEl.innerHTML = selectedApps.map(app => `
+        <span class="inspector-chip">
+          ${this.getAppIconHtml(app)}
+          <span>${app.name}</span>
+          <button class="inspector-chip-remove" data-remove-app-id="${app.id}" title="Remove ${app.name}" aria-label="Remove ${app.name}">&times;</button>
+        </span>
+      `).join('');
+    }
+
+    if (zapRow) zapRow.classList.toggle('hidden', !isUninstall);
+    if (zapChk) zapChk.checked = this.optZap;
+
+    // Update inspector format tabs
+    document.querySelectorAll('#inspector-format-tabs .inspector-tab-btn').forEach(btn => {
+      const fmt = btn.dataset.format;
+      btn.classList.toggle('active', fmt === this.activeTab);
+      if (fmt === 'script') {
+        btn.textContent = isUninstall ? 'uninstall.sh' : 'install.sh';
+      }
+      if (fmt === 'brewfile') {
+        btn.style.display = isUninstall ? 'none' : '';
+      }
+    });
+
+    if (isUninstall && this.activeTab === 'brewfile') {
+      this.activeTab = 'oneliner';
+    }
+
+    // Generate live code preview
+    let codeText = '';
+    if (isUninstall) {
+      codeText = this.activeTab === 'script'
+        ? generateUninstallScript(selectedApps, this.optZap)
+        : generateUninstallOneLiner(selectedApps, this.optZap);
+    } else if (this.activeTab === 'brewfile') {
+      codeText = generateBrewfile(selectedApps);
+    } else if (this.activeTab === 'script') {
+      codeText = generateInstallScript(selectedApps, this.scriptOptions);
+    } else {
+      codeText = generateOneLiner(selectedApps);
+    }
+
+    const codeBox = codeEl ? codeEl.closest('.inspector-code-box') : null;
+    if (codeBox) {
+      codeBox.classList.toggle('is-multiline', this.activeTab === 'brewfile' || this.activeTab === 'script');
+    }
+    if (termLabelEl) {
+      if (this.activeTab === 'brewfile') {
+        termLabelEl.textContent = 'Brewfile';
+      } else if (this.activeTab === 'script') {
+        termLabelEl.textContent = isUninstall ? 'uninstall.sh' : 'install.sh';
+      } else {
+        termLabelEl.textContent = 'bulkbrew ~ zsh';
+      }
+    }
+    if (codeEl) codeEl.textContent = codeText;
+
+    if (copyBtnSpan) {
+      if (this.activeTab === 'brewfile') {
+        copyBtnSpan.textContent = this.lang === 'es' ? 'Copiar Brewfile' : 'Copy Brewfile';
+      } else if (this.activeTab === 'script') {
+        copyBtnSpan.textContent = this.lang === 'es' ? 'Copiar Script' : 'Copy Script';
+      } else {
+        copyBtnSpan.textContent = this.lang === 'es' ? 'Copiar Comando' : 'Copy Command';
+      }
+    }
+
+    if (downloadBtnSpan) {
+      if (isUninstall) {
+        downloadBtnSpan.textContent = 'uninstall.sh';
+      } else if (this.activeTab === 'brewfile') {
+        downloadBtnSpan.textContent = 'Brewfile';
+      } else {
+        downloadBtnSpan.textContent = 'install.sh';
+      }
+    }
+  }
+
+  /**
+   * Update Floating Bar, Right Inspector and sync state
    */
   updateUIState() {
     const count = this.selectedAppIds.size;
@@ -986,8 +1391,11 @@ class BulkBrewApp {
 
     if (count > 0) {
       this.floatingBarEl.classList.remove('hidden');
-      const pluralS = count > 1 ? (this.lang === 'es' ? 's' : 's') : '';
-      this.summaryTitleEl.textContent = this.t('selectedAppsTitle', { count, s: pluralS });
+      const pluralS = count > 1 ? 's' : '';
+      const titleText = this.lang === 'es'
+        ? `${count} ${count === 1 ? 'aplicación seleccionada' : 'aplicaciones seleccionadas'}`
+        : this.t('selectedAppsTitle', { count, s: pluralS });
+      this.summaryTitleEl.textContent = titleText;
       this.summarySubtitleEl.textContent = this.currentMode === 'uninstall'
         ? this.t('uninstallSelectedSub', { s: pluralS })
         : this.t('selectedAppsSub', { s: pluralS });
@@ -995,6 +1403,7 @@ class BulkBrewApp {
       this.floatingBarEl.classList.add('hidden');
     }
 
+    this.updateInspector();
     this.syncStateToURL();
     this.updateModalContent();
   }
@@ -1107,7 +1516,8 @@ class BulkBrewApp {
     const symbol = app.symbol || '🍺';
     const svgIcon = APP_ICONS[app.id];
 
-    if (app.icon && typeof app.icon === 'string' && app.icon.startsWith('http')) {
+    const isImageIcon = typeof app.icon === 'string' && /^(https?:|file:|\/|\.\.?\/|assets\/)/.test(app.icon);
+    if (isImageIcon) {
       const fallbackHtml = svgIcon || symbol;
       return `
         <img src="${app.icon}" class="share-tag-img" alt="${app.name}" loading="lazy"
@@ -1241,6 +1651,11 @@ class BulkBrewApp {
   setMode(mode) {
     if (this.currentMode === mode) return;
     this.currentMode = mode;
+    this.activeCategoryId = 'all';
+    this.typeFilter = 'all';
+    document.querySelectorAll('#type-filter-group .type-filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === 'all');
+    });
 
     document.querySelectorAll('.mode-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.mode === mode);

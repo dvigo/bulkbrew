@@ -10,7 +10,7 @@ export const CATEGORIES = [
   { id: 'cli', name: { en: 'CLI Tools & Runtimes', es: 'CLI Tools & Runtimes' }, icon: '💻' }
 ];
 
-const BASE_ICON_URL = 'https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png';
+const BASE_ICON_URL = new URL('../../assets/icons', import.meta.url).href;
 
 export const APPS = [
   // --- Web Browsers ---
@@ -66,7 +66,7 @@ export const APPS = [
       en: 'Privacy-focused browser blocking ads and trackers by default.',
       es: 'Navegador centrado en la privacidad y bloqueo de rastreadores.'
     },
-    icon: `${BASE_ICON_URL}/brave.png`,
+    icon: `${BASE_ICON_URL}/brave-browser.png`,
     color: '#FF1B2D',
     symbol: '🦁'
   },
@@ -80,7 +80,7 @@ export const APPS = [
       en: 'The browser reimagined with spatial organization and spaces.',
       es: 'El navegador reinventado con espacios de trabajo y organización espacial.'
     },
-    icon: `${BASE_ICON_URL}/arc.png`,
+    icon: `${BASE_ICON_URL}/arc.svg`,
     color: '#FF73B3',
     symbol: '🌐'
   },
@@ -152,7 +152,7 @@ export const APPS = [
       en: 'Complete containerization environment to build and run containers.',
       es: 'Entorno de contenedorización completo para crear y ejecutar contenedores.'
     },
-    icon: `${BASE_ICON_URL}/docker.png`,
+    icon: `${BASE_ICON_URL}/docker.svg`,
     color: '#2496ED',
     symbol: '🐳'
   },
@@ -194,7 +194,7 @@ export const APPS = [
       en: 'Manager to update and launch JetBrains IDEs (WebStorm, PyCharm, IntelliJ).',
       es: 'Gestor para actualizar y lanzar IDEs de JetBrains (WebStorm, PyCharm, IntelliJ).'
     },
-    icon: `${BASE_ICON_URL}/jetbrains.png`,
+    icon: `${BASE_ICON_URL}/jetbrains-toolbox.png`,
     color: '#F97316',
     symbol: '🧰'
   },
@@ -208,7 +208,7 @@ export const APPS = [
       en: 'Intuitive and powerful GUI Git client for developers.',
       es: 'Cliente gráfico de Git intuitivo y lleno de funciones para desarrolladores.'
     },
-    icon: `${BASE_ICON_URL}/gitkraken.png`,
+    icon: `${BASE_ICON_URL}/gitkraken.svg`,
     color: '#17C6B8',
     symbol: '🐙'
   },
@@ -438,7 +438,7 @@ export const APPS = [
       en: 'Free and open-source cross-platform multimedia player.',
       es: 'Reproductor multimedia compatible con prácticamente cualquier formato.'
     },
-    icon: `${BASE_ICON_URL}/vlc.png`,
+    icon: `${BASE_ICON_URL}/vlc.svg`,
     color: '#FF8800',
     symbol: '📙'
   },
@@ -498,7 +498,7 @@ export const APPS = [
       en: 'Distributed version control system standard.',
       es: 'Sistema de control de versiones distribuido estándar en la industria.'
     },
-    icon: `${BASE_ICON_URL}/git.png`,
+    icon: `${BASE_ICON_URL}/git.svg`,
     color: '#F05032',
     symbol: '🌱'
   },
@@ -512,7 +512,7 @@ export const APPS = [
       en: 'JavaScript runtime environment built on Chrome V8.',
       es: 'Entorno de ejecución para JavaScript del lado del servidor.'
     },
-    icon: `${BASE_ICON_URL}/nodejs.png`,
+    icon: `${BASE_ICON_URL}/node.svg`,
     color: '#5FA04E',
     symbol: '🟢'
   },
@@ -526,7 +526,7 @@ export const APPS = [
       en: 'High-level programming language for general-purpose programming.',
       es: 'Lenguaje de programación versátil ampliamente utilizado en web y data science.'
     },
-    icon: `${BASE_ICON_URL}/python.png`,
+    icon: `${BASE_ICON_URL}/python.svg`,
     color: '#3776AB',
     symbol: '🐍'
   },
@@ -540,7 +540,7 @@ export const APPS = [
       en: 'Fast, concurrent, open-source programming language created by Google.',
       es: 'Lenguaje de programación rápido y concurrente creado por Google.'
     },
-    icon: `${BASE_ICON_URL}/go.png`,
+    icon: `${BASE_ICON_URL}/go.svg`,
     color: '#00ADD8',
     symbol: '🐹'
   },
@@ -554,7 +554,7 @@ export const APPS = [
       en: 'Empowering everyone to build reliable and efficient software.',
       es: 'Lenguaje de programación de sistemas centrado en la seguridad y el rendimiento.'
     },
-    icon: `${BASE_ICON_URL}/rust.png`,
+    icon: `${BASE_ICON_URL}/rust.svg`,
     color: '#DEA584',
     symbol: '🦀'
   }
