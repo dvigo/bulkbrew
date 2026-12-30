@@ -1,6 +1,6 @@
 cask "bulkbrew" do
-  version "1.2.0"
-  sha256 "10ba587f63043faa54f4d0d7f825ee0c0b8e264c1366be3b287eebd19e51a333"
+  version "2.0.0"
+  sha256 "842ff4f3caae7e03f1625f3239a9d5dbd417f4094b8732ae515d279c3486e9d2"
 
   url "https://github.com/dvigo/bulkbrew/releases/download/v#{version}/BulkBrew-#{version}-arm64.dmg"
   name "BulkBrew"
