@@ -13,6 +13,7 @@
 <p align="center">
   <a href="https://bulkbrew-amber.vercel.app"><strong>🚀 Launch Web App (EN)</strong></a> &nbsp;·&nbsp;
   <a href="https://bulkbrew-amber.vercel.app/es"><strong>🇪🇸 Abrir Web App (ES)</strong></a> &nbsp;·&nbsp;
+  <a href="https://bulkbrew-amber.vercel.app/dotfiles"><strong>⚙️ .dotfiles Generator</strong></a> &nbsp;·&nbsp;
   <a href="https://bulkbrew-amber.vercel.app/ninite-for-mac"><strong>⚡ Ninite for Mac</strong></a> &nbsp;·&nbsp;
   <a href="https://bulkbrew-amber.vercel.app/brewfile-generator"><strong>📦 Brewfile Generator</strong></a> &nbsp;·&nbsp;
   <a href="https://bulkbrew-amber.vercel.app/new-mac-setup"><strong>💻 New Mac Setup</strong></a>
@@ -59,8 +60,21 @@
   - **Terminal One-Liner**: Copy and paste straight into macOS Terminal.
   - **Official `Brewfile`**: Standard Homebrew Bundle format (`brew bundle`).
   - **Standalone Bash Script (`install.sh` / `uninstall.sh`)**: Checks and installs Homebrew automatically if missing, localized in English or Spanish, with optional `brew cleanup` and `brew upgrade`.
+- ⚙️ **`.dotfiles` Snapshot Studio (`/dotfiles`)**: Capture your currently installed shell, Git, SSH config, VS Code/Cursor/Zed/Neovim settings & extensions, terminal themes, live `Brewfile`, and macOS `defaults` into a clean, secret-scrubbed `~/dotfiles` repo with a 1-command `bootstrap.sh` restorer — or execute directly in 1 click inside BulkBrew Desktop. See the full **[DOTFILES.md tutorial](DOTFILES.md)**.
 - 🔗 **Shareable Setup URLs & Dotfiles README Badge**: Share team onboarding stacks via URL (`?apps=...`) or copy a 1-click Markdown badge for your GitHub `dotfiles` README.
 - 🌍 **Bilingual & Privacy-First**: Available in English and Spanish, Light & Dark themes, zero cookies, zero accounts required.
+
+---
+
+## ⚙️ `.dotfiles` Snapshot Studio (`/dotfiles`)
+
+Want to back up your **entire currently installed Mac configuration** — not just your Homebrew apps? Open **[https://bulkbrew-amber.vercel.app/dotfiles](https://bulkbrew-amber.vercel.app/dotfiles)** (or click **`.dotfiles`** in the top navbar):
+
+1. **Pick what to capture**: Shell & Prompt (`.zshrc`, Starship, p10k, Oh My Zsh), Git & safe `~/.ssh/config`, Code Editors (VS Code, Cursor + `extensions.txt`, Zed, Neovim), Terminals (Ghostty, Warp, WezTerm, Kitty, Tmux), live `Brewfile` dump, macOS `defaults`, plus any custom paths.
+2. **Run locally (or 1-click in BulkBrew Desktop)**: Generates `snapshot-dotfiles.sh`, automatically redacts common tokens/secrets (`ghp_`, `sk-`, `API_KEY=`, etc.), strictly excludes SSH private keys, and creates a ready-to-push `~/dotfiles` Git repo with `bootstrap.sh`, `.gitignore`, and `README.md`.
+3. **Restore on any new Mac**: Clone your private dotfiles repo and run `./bootstrap.sh` (automatically backs up existing files to `~/.dotfiles_backup/` before symlinking).
+
+📖 **Read the full step-by-step guide, directory tree & security model in [DOTFILES.md](DOTFILES.md).**
 
 ---
 
@@ -147,12 +161,13 @@ brew cleanup
 ```
 .
 ├── index.html               # Main BulkBrew web application (English)
+├── dotfiles.html            # Dedicated /dotfiles Snapshot Studio page (English)
 ├── docs.html                # User documentation & Homebrew guide (English)
 ├── privacy.html             # Cookie-free privacy policy (English)
 ├── ninite-for-mac.html      # Dedicated SEO guide: Ninite alternative for macOS
 ├── brewfile-generator.html  # Dedicated SEO guide: Visual Brewfile generator
 ├── new-mac-setup.html       # Dedicated SEO guide: New Mac setup checklist
-├── es/                      # Spanish localized pages (index, docs, privacy)
+├── es/                      # Spanish localized pages (index, dotfiles, docs, privacy)
 ├── styles.css               # macOS dark/light glassmorphism stylesheet
 ├── docs.css                 # Documentation & SEO guides stylesheet
 ├── Casks/bulkbrew.rb         # Homebrew Cask formula for Desktop App
@@ -164,11 +179,13 @@ brew cleanup
 │   ├── preview.jpg          # Main showcase & Open Graph preview
 │   ├── social-preview.png   # 1280x640 GitHub Social Preview banner
 │   └── showcase-*.jpg       # Export, Uninstall (--zap) & Share screenshots
+├── DOTFILES.md              # Full .dotfiles Snapshot Studio tutorial & security guide
 ├── LICENSE                  # MIT License
 ├── robots.txt               # Search engine crawl rules
 ├── sitemap.xml              # Bilingual & SEO pages sitemap
 ├── js/
 │   ├── app.js               # Core application controller & Homebrew API search
+│   ├── dotfiles-page.js     # Dedicated /dotfiles route controller (Web + Desktop)
 │   ├── theme.js             # Light / Dark mode switcher
 │   ├── i18n/translations.js # English & Spanish translations
 │   ├── data/
@@ -176,7 +193,8 @@ brew cleanup
 │   │   ├── presets.js       # 1-click developer & power-user presets
 │   │   └── icons.js         # Vector SVG icon dictionary
 │   └── utils/
-│       └── generator.js     # One-liner, Brewfile, and install/uninstall script generator
+│       ├── generator.js     # One-liner, Brewfile, and install/uninstall script generator
+│       └── dotfiles.js      # .dotfiles snapshot, secret redaction & bootstrap.sh generator
 └── README.md
 ```
 

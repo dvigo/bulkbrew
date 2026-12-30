@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>macOS .dotfiles Generator — Snapshot Your Mac Config &amp; Brewfile | BulkBrew</title>
+  <meta name="description" content="Generate a clean, secret-scrubbed macOS .dotfiles repository from your currently installed shell, Git, VS Code/Cursor/Zed, terminal configs, Brewfile, and macOS defaults with a 1-command bootstrap.sh restorer.">
+  <meta name="keywords" content="macos dotfiles generator, generate dotfiles mac, dotfiles snapshot script, brewfile dotfiles, macos bootstrap script, bulkbrew dotfiles">
+  <meta name="author" content="BulkBrew">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://bulkbrew-amber.vercel.app/dotfiles">
+  <link rel="alternate" hreflang="en" href="https://bulkbrew-amber.vercel.app/dotfiles">
+  <link rel="alternate" hreflang="es" href="https://bulkbrew-amber.vercel.app/es/dotfiles">
+  <link rel="alternate" hreflang="x-default" href="https://bulkbrew-amber.vercel.app/dotfiles">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BulkBrew">
+  <meta property="og:url" content="https://bulkbrew-amber.vercel.app/dotfiles">
+  <meta property="og:title" content="macOS .dotfiles Generator — BulkBrew">
+  <meta property="og:description" content="Snapshot your currently installed Mac configs, editor extensions, and Brewfile into a ready-to-push dotfiles repo with automatic secret redaction.">
+  <meta property="og:image" content="https://bulkbrew-amber.vercel.app/assets/preview.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="macOS .dotfiles Generator — BulkBrew">
+  <meta name="twitter:description" content="Capture your currently installed Mac configs & Brewfile into a clean, safe dotfiles repo with bootstrap.sh.">
+  <meta name="twitter:image" content="https://bulkbrew-amber.vercel.app/assets/preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="js/theme.js"></script>
+  <!-- Vercel Web Analytics (Cookie-Free) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Vercel Speed Insights -->
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Header section -->
+    <header class="navbar">
+      <div class="container navbar-content">
+        <a href="index.html" data-clean-href="/" class="brand">
+          <div class="brand-icon"><img src="favicon.svg" alt="BulkBrew logo"></div>
+          <div class="brand-text">
+            <span class="brand-name">BulkBrew</span>
+            <span class="brand-tag">v2.0</span>
+          </div>
+        </a>
+
+        <div class="header-actions">
+          <a href="index.html" data-clean-href="/" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>App Catalog</span>
+          </a>
+
+          <a href="dotfiles.html" data-clean-href="/dotfiles" id="dotfiles-btn" class="btn btn-outline dotfiles-nav-btn active" aria-current="page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span>.dotfiles</span>
+          </a>
+
+          <button id="install-app-btn" class="btn btn-secondary web-only-btn" title="Install BulkBrew Desktop Application">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>Install App</span>
+          </button>
+
+          <a href="es/dotfiles.html" data-clean-href="/es/dotfiles" class="btn btn-outline lang-switcher" title="Switch language to Spanish">
+            <span>🌐 ES</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Screen .dotfiles Snapshot Studio -->
+    <main id="dotfiles-screen" class="dotfiles-screen" aria-label=".dotfiles Snapshot Studio">
+      <div class="container">
+        <div class="dotfiles-screen-topbar">
+          <a href="index.html" data-clean-href="/" id="dotfiles-back-btn" class="btn btn-outline dotfiles-back-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Back to App Catalog</span>
+          </a>
+
+          <div class="dotfiles-quick-presets" id="dotfiles-quick-presets">
+            <span class="dotfiles-presets-label">Presets:</span>
+            <button type="button" class="dotfiles-preset-chip active" data-dotfiles-preset="recommended">Recommended (5)</button>
+            <button type="button" class="dotfiles-preset-chip" data-dotfiles-preset="minimal">Minimal (Shell + Git + Brewfile)</button>
+            <button type="button" class="dotfiles-preset-chip" data-dotfiles-preset="all">Everything (6)</button>
+          </div>
+        </div>
+
+        <div class="dotfiles-screen-hero">
+          <div class="dotfiles-screen-hero-left">
+            <div class="dotfiles-title-row">
+              <div class="hero-eyebrow">Local-Only Snapshot · Ready for GitHub</div>
+              <span class="dotfiles-new-pill">NEW</span>
+            </div>
+            <h1>Generate your Mac <span>.dotfiles</span></h1>
+            <p>Capture your currently installed shell, Git, editor extensions, terminals, Homebrew <code>Brewfile</code> &amp; macOS defaults into a clean, secret-scrubbed repository with a 1-command <code>bootstrap.sh</code> restorer.</p>
+          </div>
+          <div class="dotfiles-security-banner dotfiles-screen-security">
+            <span>🔒</span>
+            <span><strong>100% local on your Mac:</strong> BulkBrew never uploads your configs. Private SSH keys (<code>id_*</code>, <code>*.pem</code>) are strictly excluded.</span>
+          </div>
+        </div>
+
+        <div class="dotfiles-studio-grid">
+          <!-- Left Column: Modules & Options -->
+          <div class="dotfiles-config-pane">
+            <div class="dotfiles-pane-header">
+              <span class="dotfiles-section-label">1. Choose configs to capture</span>
+              <span class="dotfiles-module-counter" id="dotfiles-module-counter">5 / 6 selected</span>
+            </div>
+
+            <div id="dotfiles-modules-grid" class="dotfiles-modules-grid">
+              <!-- Rendered dynamically from DOTFILE_MODULES -->
+            </div>
+
+            <div class="dotfiles-pane-header dotfiles-settings-heading">
+              <span class="dotfiles-section-label">2. Destination, Brewfile &amp; Safety</span>
+            </div>
+
+            <div class="dotfiles-settings-card">
+              <div class="dotfiles-input-row">
+                <div class="dotfiles-field">
+                  <label for="dotfiles-target-dir">Target folder</label>
+                  <input type="text" id="dotfiles-target-dir" value="~/dotfiles" placeholder="~/dotfiles" autocomplete="off">
+                </div>
+                <div class="dotfiles-field">
+                  <label for="dotfiles-brewfile-mode">Brewfile source</label>
+                  <select id="dotfiles-brewfile-mode">
+                    <option value="live" selected>Live installed Mac packages</option>
+                    <option value="selection">Current BulkBrew selection</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="dotfiles-field">
+                <label for="dotfiles-custom-paths">Extra custom paths <span class="dotfiles-field-hint">(optional, comma-separated)</span></label>
+                <input type="text" id="dotfiles-custom-paths" placeholder="e.g. ~/.npmrc, ~/.config/karabiner/karabiner.json" autocomplete="off">
+              </div>
+
+              <div class="dotfiles-toggles-list">
+                <label class="option-checkbox">
+                  <input type="checkbox" id="dotfiles-opt-redact" checked>
+                  <span><strong>Auto-redact secrets &amp; tokens</strong> (never touches SSH private keys)</span>
+                </label>
+                <label class="option-checkbox">
+                  <input type="checkbox" id="dotfiles-opt-bootstrap" checked>
+                  <span>Generate <code>bootstrap.sh</code> safe symlink restorer with automatic backup</span>
+                </label>
+                <label class="option-checkbox">
+                  <input type="checkbox" id="dotfiles-opt-git" checked>
+                  <span>Run <code>git init</code> + hardened <code>.gitignore</code> &amp; <code>README.md</code></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Sticky Live Preview & Execution -->
+          <div class="dotfiles-preview-pane">
+            <div class="dotfiles-preview-card">
+              <div class="dotfiles-preview-tabs" id="dotfiles-preview-tabs">
+                <button class="dotfiles-tab-btn active" data-dotfiles-tab="snapshot">snapshot-dotfiles.sh</button>
+                <button class="dotfiles-tab-btn" data-dotfiles-tab="bootstrap">bootstrap.sh</button>
+                <button class="dotfiles-tab-btn" data-dotfiles-tab="guide">GitHub Guide</button>
+              </div>
+
+              <div class="inspector-terminal-window dotfiles-terminal-preview">
+                <div class="inspector-terminal-bar">
+                  <div class="hud-dots">
+                    <span class="hud-dot red"></span>
+                    <span class="hud-dot amber"></span>
+                    <span class="hud-dot green"></span>
+                  </div>
+                  <span class="hud-term-label" id="dotfiles-preview-filename">snapshot-dotfiles.sh</span>
+                  <button id="dotfiles-copy-code-btn" class="dotfiles-mini-copy-btn">Copy</button>
+                </div>
+                <div class="dotfiles-code-scroll">
+                  <pre><code id="dotfiles-code-preview">#!/bin/bash...</code></pre>
+                </div>
+              </div>
+
+              <!-- Native Desktop Live Output Panel (Desktop App only) -->
+              <div id="dotfiles-terminal-panel" class="terminal-panel hidden">
+                <div class="terminal-header">
+                  <div class="terminal-controls">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                  </div>
+                  <span class="terminal-title">BulkBrew Dotfiles Snapshot Output</span>
+                </div>
+                <pre id="dotfiles-terminal-output" class="terminal-output">Ready to snapshot your Mac configuration into ~/dotfiles...</pre>
+              </div>
+
+              <div class="dotfiles-actions-bar">
+                <button id="dotfiles-native-run-btn" class="btn btn-accent hidden">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <span>⚡ Generate Dotfiles Now on Mac</span>
+                </button>
+                <button id="dotfiles-download-btn" class="btn btn-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Download snapshot-dotfiles.sh</span>
+                </button>
+                <button id="dotfiles-download-bootstrap-btn" class="btn btn-outline">
+                  <span>bootstrap.sh</span>
+                </button>
+              </div>
+              <p class="dotfiles-run-hint">Run in Terminal: <code>chmod +x ~/Downloads/snapshot-dotfiles.sh &amp;&amp; ~/Downloads/snapshot-dotfiles.sh</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Below-the-Fold Interactive Tutorial & Architecture Guide -->
+    <section class="landing-sections dotfiles-guide-sections" id="dotfiles-guide" aria-label="How BulkBrew .dotfiles Works">
+      <div class="container">
+        <!-- 3-Step Workflow -->
+        <div class="landing-block">
+          <div class="landing-block-header">
+            <span class="landing-kicker">Tutorial · How It Works</span>
+            <h2>From current Mac to reproducible <code>~/dotfiles</code> in 3 steps</h2>
+            <p>BulkBrew builds a transparent, local-only Bash workflow so you can version-control your entire macOS setup and restore it on any new Mac safely.</p>
+          </div>
+          <div class="how-it-works-grid">
+            <article class="landing-card">
+              <div class="landing-step-num">01</div>
+              <h3>Choose your config modules</h3>
+              <p>Toggle Shell, Git &amp; safe SSH config, VS Code/Cursor/Zed/Neovim settings &amp; extensions, Terminals, your live <code>Brewfile</code>, and optional macOS <code>defaults</code>—or add any custom path.</p>
+            </article>
+            <article class="landing-card">
+              <div class="landing-step-num">02</div>
+              <h3>Run the local snapshot</h3>
+              <p>Download and execute <code>snapshot-dotfiles.sh</code> (or click <strong>Generate Now</strong> in BulkBrew Desktop). Existing configs are copied into <code>~/dotfiles</code>, tokens are redacted, and Git is initialized.</p>
+            </article>
+            <article class="landing-card">
+              <div class="landing-step-num">03</div>
+              <h3>Push private &amp; restore anywhere</h3>
+              <p>Push <code>~/dotfiles</code> to a private GitHub repo. On any fresh Mac, clone it and run <code>./bootstrap.sh</code> to safely backup existing files, create symlinks, install Homebrew apps, and restore extensions.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Generated Folder Structure + Security Guarantees -->
+        <div class="landing-block">
+          <div class="landing-block-header">
+            <span class="landing-kicker">Output Structure &amp; Privacy</span>
+            <h2>What gets generated inside <code>~/dotfiles</code></h2>
+            <p>Every file is standard, human-readable, and easy to inspect or edit before you push. Read the full markdown handbook in <a href="https://github.com/dvigo/bulkbrew/blob/main/DOTFILES.md" target="_blank" rel="noopener">DOTFILES.md &rarr;</a></p>
+          </div>
+          <div class="dotfiles-guide-split">
+            <div class="inspector-terminal-window">
+              <div class="inspector-terminal-bar">
+                <div class="hud-dots">
+                  <span class="hud-dot red"></span>
+                  <span class="hud-dot amber"></span>
+                  <span class="hud-dot green"></span>
+                </div>
+                <span class="hud-term-label">~/dotfiles — generated layout</span>
+                <span class="hud-live-pill">GIT READY</span>
+              </div>
+              <div class="dotfiles-tree-box">
+<pre><code>~/dotfiles/
+├── home/                      # Mirrors $HOME for safe symlinking
+│   ├── .zshrc
+│   ├── .gitconfig
+│   ├── .ssh/config            # Never copies private keys!
+│   └── .config/
+│       ├── starship.toml
+│       ├── ghostty/config
+│       └── zed/settings.json
+├── editors/
+│   ├── vscode/                # settings.json + extensions.txt
+│   └── cursor/                # settings.json + extensions.txt
+├── Brewfile                   # Live Homebrew taps, formulae &amp; casks
+├── macos-defaults.sh          # Optional Dock, Finder &amp; Keyboard snapshot
+├── bootstrap.sh               # 1-command symlink + backup + brew bundle
+├── .gitignore                 # Hardened rules (.env, *.pem, id_ed25519)
+└── README.md                  # Auto-generated setup documentation</code></pre>
+              </div>
+            </div>
+
+            <div class="dotfiles-pillars-stack">
+              <article class="value-card">
+                <div class="value-icon">🔒</div>
+                <h3>Automatic Secret Redaction</h3>
+                <p>Scans copied text files and masks common tokens (<code>ghp_</code>, <code>github_pat_</code>, <code>sk-</code>, <code>AKIA</code>, <code>API_KEY=</code>, <code>PASSWORD=</code>) with <code>REDACTED_BY_BULKBREW</code> before saving.</p>
+              </article>
+              <article class="value-card">
+                <div class="value-icon">🛡️</div>
+                <h3>Zero Risk to Existing Files</h3>
+                <p>Taking a snapshot is strictly read-only on your <code>$HOME</code>. When restoring on another Mac, <code>bootstrap.sh</code> backs up pre-existing files into <code>~/.dotfiles_backup/&lt;timestamp&gt;</code> before symlinking.</p>
+              </article>
+              <article class="value-card">
+                <div class="value-icon">🔄</div>
+                <h3>Re-Runnable Anytime</h3>
+                <p>Installed new tools or tweaked <code>.zshrc</code>? Re-run <code>snapshot-dotfiles.sh</code> into the same folder to update your repo cleanly while preserving Git history.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="landing-block">
+          <div class="landing-block-header">
+            <span class="landing-kicker">FAQ</span>
+            <h2>Dotfiles Frequently Asked Questions</h2>
+          </div>
+          <div class="landing-faq-list">
+            <details class="landing-faq-item">
+              <summary>Does BulkBrew read or upload my files from the browser?</summary>
+              <p>Never. Browsers cannot read your local filesystem, and BulkBrew is 100% client-side. The page simply generates a clean Bash script you inspect and run locally on your own Mac.</p>
+            </details>
+            <details class="landing-faq-item">
+              <summary>Are my SSH private keys or .env files ever copied?</summary>
+              <p>No. Only <code>~/.ssh/config</code> is captured (host aliases). Private keys (<code>id_rsa*</code>, <code>id_ed25519*</code>, <code>*.pem</code>, <code>*.key</code>), <code>known_hosts</code>, and <code>.env*</code> are excluded both from copying and in the generated <code>.gitignore</code>.</p>
+            </details>
+            <details class="landing-faq-item">
+              <summary>What happens if I don't have one of the tools installed?</summary>
+              <p>The snapshot script checks if each file or directory exists before copying and silently skips anything missing—so you get a clean repo containing only what you actually use.</p>
+            </details>
+            <details class="landing-faq-item">
+              <summary>Should I push ~/dotfiles to a public or private GitHub repo?</summary>
+              <p>We strongly recommend a <strong>private</strong> repository (<code>gh repo create dotfiles --private --source=. --push</code>) as defense-in-depth, even with automatic secret redaction enabled.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="container footer-content">
+        <p><strong>BulkBrew</strong> — Free, open-source bulk app installer &amp; dotfiles generator for macOS.</p>
+        <div class="footer-links">
+          <a href="index.html" data-clean-href="/">App Catalog</a>
+          <a href="dotfiles.html" data-clean-href="/dotfiles">.dotfiles</a>
+          <a href="brewfile-generator.html" data-clean-href="/brewfile-generator">Brewfile Generator</a>
+          <a href="docs.html" data-clean-href="/docs">Documentation</a>
+          <a href="privacy.html" data-clean-href="/privacy">Privacy</a>
+          <a href="https://github.com/dvigo/bulkbrew" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Dedicated Install Desktop App Modal (Web Only) -->
+    <div id="install-app-modal-overlay" class="modal-overlay hidden">
+      <div class="modal-card install-app-modal-card">
+        <button id="close-install-app-modal" class="modal-close-btn" aria-label="Close modal">&times;</button>
+        <div class="modal-header install-app-header">
+          <div class="install-app-header-icon">💻</div>
+          <div>
+            <h2 class="modal-title">Install BulkBrew Desktop App</h2>
+            <p class="modal-subtitle">Get the native macOS desktop application with 1-click Homebrew &amp; dotfiles execution.</p>
+          </div>
+        </div>
+        <div class="install-app-modal-body">
+          <div class="install-option-card">
+            <div class="install-option-header">
+              <span class="install-option-badge">Recommended</span>
+              <h3>🍺 Install via Homebrew</h3>
+            </div>
+            <p class="install-option-desc">Run this single line in your macOS Terminal to install the desktop app directly to your Applications folder:</p>
+            <div class="share-input-wrapper">
+              <input type="text" id="brew-install-cmd-input" value="brew tap dvigo/bulkbrew https://github.com/dvigo/bulkbrew &amp;&amp; brew install --cask --force bulkbrew" readonly>
+              <button id="copy-brew-cask-cmd-btn" class="btn btn-primary share-copy-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+          <div class="install-option-card">
+            <div class="install-option-header">
+              <h3>📦 Download macOS DMG Package</h3>
+            </div>
+            <p class="install-option-desc">Download the standalone <code>.dmg</code> installer for Apple Silicon (M1/M2/M3/M4) Macs:</p>
+            <a href="https://github.com/dvigo/bulkbrew/releases/latest/download/BulkBrew-2.0.0-arm64.dmg" class="btn btn-secondary direct-dmg-btn" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Latest BulkBrew DMG (v2.0.0)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification container -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <!-- Floating Theme Switcher Button -->
+  <button class="floating-theme-toggle" aria-label="Toggle theme" title="Toggle Light / Dark theme">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+
+  <script type="module" src="js/dotfiles-page.js"></script>
+</body>
+</html>

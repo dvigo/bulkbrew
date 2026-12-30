@@ -2,8 +2,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/dotfiles", "destination": "/dotfiles.html" },
+    { "source": "/dotfiles/", "destination": "/dotfiles.html" },
     { "source": "/es", "destination": "/es/index.html" },
     { "source": "/es/", "destination": "/es/index.html" },
+    { "source": "/es/dotfiles", "destination": "/es/dotfiles.html" },
+    { "source": "/es/dotfiles/", "destination": "/es/dotfiles.html" },
     { "source": "/es/docs", "destination": "/es/docs.html" },
     { "source": "/es/privacy", "destination": "/es/privacy.html" }
   ]

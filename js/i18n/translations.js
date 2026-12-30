@@ -42,6 +42,9 @@ export const TRANSLATIONS = {
     installAppSubtitle: 'Get the native macOS desktop application with 1-click Homebrew installation engine.',
 
     // App Detection & Import Modal
+    dotfilesBtn: '.dotfiles',
+    dotfilesModalTitle: '.dotfiles Snapshot Studio',
+    dotfilesModalSubtitle: 'Capture your currently installed Mac configs, Brewfile & editor extensions into a clean, ready-to-push dotfiles repo.',
     importAppsBtn: 'Import Apps',
     importModalTitle: 'Detect Your Installed Apps',
     importModalSubtitle: 'Import your installed Homebrew apps to highlight your setup or run bulk uninstallation.',
@@ -155,6 +158,9 @@ export const TRANSLATIONS = {
     copy1Liner: 'Copiar Comando',
 
     // App Detection & Import Modal
+    dotfilesBtn: '.dotfiles',
+    dotfilesModalTitle: 'Generador de .dotfiles',
+    dotfilesModalSubtitle: 'Captura tu configuración instalada actualmente en tu Mac, tu Brewfile y extensiones en un repositorio limpio listo para GitHub.',
     importAppsBtn: 'Importar Apps',
     importModalTitle: 'Detectar tus Aplicaciones Instaladas',
     importModalSubtitle: 'Importa tus aplicaciones de Homebrew instaladas para destacar tu setup o realizar desinstalaciones masivas.',

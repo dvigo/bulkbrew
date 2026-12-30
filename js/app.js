@@ -57,6 +57,13 @@ class BulkBrewApp {
     this.bindEvents();
     this.updateUIState();
     this.initNativeIntegration();
+
+    // Upgrade clean routes (/dotfiles, /es/dotfiles) on HTTP/HTTPS while keeping *.html on file://
+    if (window.location.protocol !== 'file:') {
+      document.querySelectorAll('[data-clean-href]').forEach(link => {
+        link.setAttribute('href', link.dataset.cleanHref);
+      });
+    }
   }
 
   getNativeBridge() {
@@ -252,6 +259,14 @@ class BulkBrewApp {
       url.searchParams.delete('apps');
     }
     window.history.replaceState({}, '', url.toString());
+
+    // Persist selected apps so /dotfiles can use the current BulkBrew selection
+    try {
+      const selectedApps = this.getAllApps()
+        .filter(app => this.selectedAppIds.has(app.id))
+        .map(({ id, name, brew, type }) => ({ id, name, brew, type }));
+      localStorage.setItem('bulkbrew-selected-apps', JSON.stringify(selectedApps));
+    } catch { /* ignore storage quota errors */ }
   }
 
   /**
@@ -1010,8 +1025,10 @@ class BulkBrewApp {
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !this.modalOverlayEl.classList.contains('hidden')) {
-        this.closeModal();
+      if (e.key === 'Escape') {
+        if (!this.modalOverlayEl.classList.contains('hidden')) {
+          this.closeModal();
+        }
       }
     });
 
